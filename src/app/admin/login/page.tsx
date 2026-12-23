@@ -10,7 +10,7 @@ export const metadata: Metadata = { title: "Entrar" };
 
 export default function LoginPage() {
   return (
-    <main data-theme="night" className="bg-brand grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-1">
+    <main className="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-1">
       <LoginHero
         logo={
           <Suspense>
@@ -18,7 +18,7 @@ export default function LoginPage() {
           </Suspense>
         }
       />
-      <section className="bg-background relative flex flex-col rounded-t-[32px] px-5 pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 lg:justify-center lg:rounded-none lg:rounded-l-[40px] lg:py-12">
+      <section className="bg-surface relative flex flex-col rounded-t-[32px] px-5 pt-8 pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8 lg:justify-center lg:rounded-none lg:rounded-l-[40px] lg:py-12">
         <Reveal className="mx-auto flex w-full max-w-md flex-col gap-6">
           <div>
             <h1 className="display text-[40px] leading-none lg:text-5xl">Entrar no painel</h1>

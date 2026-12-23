@@ -17,14 +17,14 @@ interface AdminSidebarProps {
 export function AdminSidebar({ admin, logo }: AdminSidebarProps) {
   const pathname = usePathname();
   return (
-    <aside className="bg-brand-dark sticky top-0 hidden h-dvh flex-col gap-5 overflow-y-auto p-5 text-white lg:flex">
+    <aside className="border-track sticky top-0 hidden h-dvh flex-col gap-5 overflow-y-auto border-r p-5 lg:flex">
       <Link href="/admin" aria-label="Início do painel">
         {logo}
       </Link>
       <nav aria-label="Administração" className="flex flex-1 flex-col gap-4">
         {ADMIN_GROUPS.map((group) => (
           <div key={group.label} className="flex flex-col">
-            <span className="px-3 pb-1 text-sm font-semibold text-[#bdb8e0]">{group.label}</span>
+            <span className="px-3 pb-1 text-sm font-semibold text-muted">{group.label}</span>
             {group.areas.map((area) => {
               const isActive = isAreaActive(area.href, pathname);
               return (
@@ -44,12 +44,12 @@ export function AdminSidebar({ admin, logo }: AdminSidebarProps) {
       <div className="flex flex-col gap-2">
         <p className="px-1 text-[15px]">
           {admin.nome}
-          <span className="block text-[#bdb8e0]">{PAPEL_LABEL[admin.papel]}</span>
+          <span className="block text-muted">{PAPEL_LABEL[admin.papel]}</span>
         </p>
         <Link href="/" className="flex min-h-11 items-center rounded-xl px-1 font-semibold hover:underline">
           Ver o site
         </Link>
-        <LogoutButton className="border-[#6a63a8] bg-transparent text-white" />
+        <LogoutButton className="bg-transparent" />
       </div>
     </aside>
   );

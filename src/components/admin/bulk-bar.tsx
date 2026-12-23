@@ -21,7 +21,7 @@ export function BulkBar<S extends string>({ selection, labels, actions, isSaving
       <div className="h-24 lg:h-32" aria-hidden="true" />
       <section
         aria-label="Marcar vários"
-        className="bg-surface fixed inset-x-0 bottom-0 z-40 flex flex-col gap-2.5 border-t border-[#ddd9ef] px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] lg:left-[260px] lg:px-8"
+        className="bg-surface fixed inset-x-0 bottom-0 z-40 flex flex-col gap-2.5 border-t border-track px-4 pt-3 pb-[max(.75rem,env(safe-area-inset-bottom))] lg:left-[260px] lg:px-8"
       >
         <div className="flex items-center justify-between gap-3">
           <p aria-live="polite" className="font-bold">

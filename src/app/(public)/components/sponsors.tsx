@@ -16,7 +16,7 @@ export async function Sponsors() {
   const patrocinadores = await load();
   if (!patrocinadores.length) return null;
   return (
-    <section aria-labelledby="patrocinadores" className="bg-night-deep">
+    <section aria-labelledby="patrocinadores">
       <div className="mx-auto flex max-w-6xl flex-col gap-6 px-4 py-9 sm:px-6 md:py-14">
         <div>
           <SectionTitle id="patrocinadores" className="text-[28px] md:text-4xl">

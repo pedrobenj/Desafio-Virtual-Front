@@ -9,7 +9,7 @@ import { SiteLogo } from "./site-logo";
 /** Só no computador: no celular a navegação fica embaixo, perto do polegar. */
 export function PublicHeader() {
   return (
-    <header className="bg-night-deep hidden md:block">
+    <header className="border-track hidden border-b md:block">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" aria-label="Página inicial">
           <Suspense fallback={<Skeleton className="h-10 w-52" />}>

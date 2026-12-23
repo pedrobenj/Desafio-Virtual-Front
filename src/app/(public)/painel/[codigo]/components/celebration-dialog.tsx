@@ -23,7 +23,7 @@ export function CelebrationDialog({ painel, milestone, onClose, onShare }: Celeb
   return (
     <Dialog.Root open={milestone !== null} onOpenChange={(open) => !open && onClose()}>
       <Dialog.Portal>
-        <Dialog.Content className="bg-brand fixed inset-0 z-50 overflow-x-hidden overflow-y-auto text-white">
+        <Dialog.Content className="bg-background fixed inset-0 z-50 overflow-x-hidden overflow-y-auto text-white">
           <Confetti />
           <div className="mx-auto flex min-h-full max-w-md flex-col items-center justify-center gap-4 p-6 text-center">
             <motion.div variants={medalSpinVariants} initial="hidden" animate="visible" className="w-[min(58vw,230px)]">

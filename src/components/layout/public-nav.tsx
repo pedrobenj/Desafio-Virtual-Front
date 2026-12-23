@@ -15,7 +15,7 @@ export function PublicNav() {
   return (
     <nav
       aria-label="Principal"
-      className="bg-night-deep fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 px-3 pt-2 pb-[max(.75rem,env(safe-area-inset-bottom))] md:hidden"
+      className="bg-background border-track fixed inset-x-0 bottom-0 z-30 grid grid-cols-3 border-t px-3 pt-2 pb-[max(.75rem,env(safe-area-inset-bottom))] md:hidden"
     >
       {activeIndex >= 0 && (
         <motion.span

@@ -314,12 +314,12 @@ Marca: "Correr e Viver", com a assinatura "Desafio Virtual". Logos em `frontend/
 | Token | Valor | Uso |
 |---|---|---|
 | `brand` | `#2A2170` | Cor principal |
-| `brand-dark` | `#171433` | Fundos escuros e texto |
+| `brand-dark` | `#171433` | Texto sobre cor clara |
 | `cta` | `#FF6A1F` | Ação principal, com texto escuro |
 | `highlight` | `#FFC02E` | Medalha e conquista |
 | `sky` | `#2FB8FF` | Destaque sobre fundo escuro |
 | `chart` | `#2B7FD0` | Gráficos |
-| `background` | `#F5F4FB` | Fundo |
+| `background` | `#000000` | Fundo de todas as telas, no site e no admin. **[D]** 23/12/2026 |
 
 - Títulos em Barlow Condensed 800 itálico; texto em Barlow. Fontes por `next/font`.
 - Use tokens, não valores soltos. A marca do organizador vem de configuração, não fica fixa no componente.

@@ -5,7 +5,7 @@ import { PublicNav } from "@/components/layout/public-nav";
 
 export default function PublicLayout({ children }: LayoutProps<"/">) {
   return (
-    <div data-theme="night" className="min-h-dvh">
+    <div className="min-h-dvh">
       <a href="#conteudo" className="bg-highlight text-brand-dark sr-only z-50 rounded-xl p-3 font-bold focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Pular para o conteúdo
       </a>

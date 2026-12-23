@@ -24,7 +24,7 @@ export function ResponsiveDialog({ open, onOpenChange, title, description, child
     return (
       <Dialog.Root open={open} onOpenChange={onOpenChange}>
         <Dialog.Portal>
-          <Dialog.Overlay className="fixed inset-0 z-50 bg-[#0a081e]/70" />
+          <Dialog.Overlay className="fixed inset-0 z-50 bg-black/75" />
           <Dialog.Content
             {...(description ? {} : { "aria-describedby": undefined })}
             className="bg-surface text-ink fixed top-1/2 left-1/2 z-50 flex max-h-[88dvh] w-[calc(100%-3rem)] max-w-lg -translate-x-1/2 -translate-y-1/2 flex-col gap-4 overflow-y-auto rounded-[28px] p-7"
@@ -45,7 +45,7 @@ export function ResponsiveDialog({ open, onOpenChange, title, description, child
   return (
     <Drawer.Root open={open} onOpenChange={onOpenChange} repositionInputs={false}>
       <Drawer.Portal>
-        <Drawer.Overlay className="fixed inset-0 z-50 bg-[#0a081e]/70" />
+        <Drawer.Overlay className="fixed inset-0 z-50 bg-black/75" />
         <Drawer.Content
           {...(description ? {} : { "aria-describedby": undefined })}
           className="bg-surface text-ink fixed inset-x-0 bottom-0 z-50 flex max-h-[92dvh] flex-col rounded-t-[28px] outline-none"

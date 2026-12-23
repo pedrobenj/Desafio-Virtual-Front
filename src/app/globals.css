@@ -1,31 +1,14 @@
 @import "tailwindcss";
 
-/*
- * Tokens. Marca e status são fixos; superfícies e textos mudam por área:
- * claro no admin, escuro (data-theme="night") no site e no painel do participante.
- */
+/* Tokens. Um tema só, de fundo preto, no site, no painel do participante e no admin. */
 :root {
-  --surface: #ffffff;
-  --surface-muted: #eceaf7;
-  --background: #f5f4fb;
-  --ink: #171433;
-  --muted: #5d5979;
-  --line: #b9b4d6;
-  --track: #dedaf0;
-  --danger: #a8281e;
-  --edge: #dad6ec;
-  color-scheme: light;
-}
-
-/* O Next guarda a rota anterior escondida (display: none); ela não pode definir o tema. */
-:root:has([data-theme="night"]:not([style*="display: none"])) {
-  --surface: #231f4b;
-  --surface-muted: #332e66;
-  --background: #171433;
+  --surface: #191731;
+  --surface-muted: #2a2749;
+  --background: #000000;
   --ink: #ffffff;
   --muted: #bdb8e0;
-  --line: #6a63a8;
-  --track: #3d3778;
+  --line: #7670ad;
+  --track: #38345f;
   --danger: #ffb199;
   --edge: transparent;
   color-scheme: dark;
@@ -49,11 +32,9 @@
   --color-brand: #2a2170;
   --color-brand-dark: #171433;
   --color-brand-soft: #4b4299;
-  --color-night-deep: #120e30;
   --color-lilac: #d5d0f2;
   --color-cta: #ff6a1f;
   --color-cta-soft: #ff8a3d;
-  --color-cta-deep: #b53c00;
   --color-highlight: #ffc02e;
   --color-sky: #2fb8ff;
   --color-chart: #2b7fd0;

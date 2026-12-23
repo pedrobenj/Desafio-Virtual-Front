@@ -22,7 +22,7 @@ export function AdminNavItem({ label, icon: Icon, href, onClick, isActive, isRai
   const active = href ? isAreaActive(href, pathname) : isActive;
   const classes = cn(
     "flex min-h-14 min-w-0 flex-col items-center justify-end gap-1 pb-1 text-[13px] font-semibold",
-    active ? "text-cta-deep" : "text-muted",
+    active ? "text-cta-soft" : "text-muted",
   );
   const content = (
     <>

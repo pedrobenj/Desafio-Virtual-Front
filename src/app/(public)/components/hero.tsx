@@ -9,7 +9,7 @@ import { Button } from "@/components/ui/button";
 
 export function Hero() {
   return (
-    <section className="bg-brand relative overflow-hidden">
+    <section className="relative overflow-hidden">
       <div className="relative mx-auto max-w-6xl px-5 pt-4 pb-7 sm:px-6 md:py-16">
         <div className="animate-drop absolute top-0 -right-12 w-[min(60vw,230px)] md:right-10 md:w-[320px]">
           <ScrollMedal ilustracao="noite" />

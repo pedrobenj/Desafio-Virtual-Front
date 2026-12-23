@@ -21,7 +21,7 @@ export function AdminNav() {
     <>
       <nav
         aria-label="Administração"
-        className="bg-surface fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-[#ddd9ef] px-1 pt-1.5 pb-[max(.6rem,env(safe-area-inset-bottom))] lg:hidden"
+        className="bg-surface fixed inset-x-0 bottom-0 z-30 grid grid-cols-5 border-t border-track px-1 pt-1.5 pb-[max(.6rem,env(safe-area-inset-bottom))] lg:hidden"
       >
         <motion.span
           aria-hidden="true"

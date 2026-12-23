@@ -5,7 +5,7 @@ import { RunnerIcon } from "@/components/brand/runner-icon";
 export function RaceStrip() {
   return (
     <div aria-hidden="true" className="relative h-12 overflow-hidden rounded-full">
-      <span className="bg-night-deep absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full" />
+      <span className="bg-track absolute inset-x-0 top-1/2 h-4 -translate-y-1/2 rounded-full" />
       <span className="animate-race absolute inset-y-0 right-10 left-0 flex items-center">
         <span className="bg-cta h-4 w-full rounded-full" />
         <span className="text-brand-dark absolute right-0 grid size-11 place-items-center rounded-full bg-white">

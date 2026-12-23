@@ -15,7 +15,7 @@ const LINKS = [
 export function PublicFooter() {
   return (
     <FooterGate>
-      <footer className="bg-night-deep">
+      <footer className="border-track border-t">
         <div aria-hidden="true" className="flex h-1.5">
           <span className="bg-cta flex-3" />
           <span className="bg-highlight flex-2" />
