@@ -21,8 +21,8 @@ export async function CombosLoader() {
   }
   return (
     <ul className="grid gap-4 md:grid-cols-2">
-      {items.map((combo) => (
-        <ComboCard key={combo.id} combo={combo} />
+      {items.map((combo, index) => (
+        <ComboCard key={combo.id} order={index} combo={combo} />
       ))}
     </ul>
   );

@@ -1,7 +1,10 @@
 "use client";
 
 import { Minus, Plus } from "lucide-react";
+import { motion } from "motion/react";
+import { popVariants } from "@/animations/celebration.animation";
 import { ProductArt } from "@/components/brand/product-art";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { Button } from "@/components/ui/button";
 import { formatMoney } from "@/lib/utils/format";
 import { useCartStore } from "@/stores/cart.store";
@@ -9,14 +12,15 @@ import type { ProdutoVitrine } from "@/types/loja.interface";
 
 interface ProdutoCardProps {
   produto: ProdutoVitrine;
+  order: number;
 }
 
-export function ProdutoCard({ produto }: ProdutoCardProps) {
+export function ProdutoCard({ produto, order }: ProdutoCardProps) {
   const quantity = useCartStore((state) => state.quantities[produto.id] ?? 0);
   const setQuantity = useCartStore((state) => state.setQuantity);
   const isSoldOut = produto.disponiveis === 0;
   return (
-    <li className="bg-surface rounded-card flex items-center gap-4 p-[18px]">
+    <RevealOnScroll as="li" order={order} className="bg-surface rounded-card flex items-center gap-4 p-[18px]">
       <ProductArt ilustracao={produto.ilustracao} />
       <div className="min-w-0 flex-1">
         <strong className="display block text-2xl leading-none">{produto.nome}</strong>
@@ -31,7 +35,9 @@ export function ProdutoCard({ produto }: ProdutoCardProps) {
               <Minus aria-hidden="true" />
             </Button>
             <strong aria-live="polite" className="text-xl tabular-nums">
-              {quantity}
+              <motion.span key={quantity} variants={popVariants} initial="hidden" animate="visible" className="inline-block">
+                {quantity}
+              </motion.span>
             </strong>
             <Button variant="soft" size="icon" aria-label="Colocar mais um" disabled={quantity >= Math.min(20, produto.disponiveis)} onClick={() => setQuantity(produto.id, quantity + 1)}>
               <Plus aria-hidden="true" />
@@ -39,6 +45,6 @@ export function ProdutoCard({ produto }: ProdutoCardProps) {
           </div>
         )}
       </div>
-    </li>
+    </RevealOnScroll>
   );
 }

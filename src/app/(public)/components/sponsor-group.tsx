@@ -14,8 +14,8 @@ export function SponsorGroup({ nivel, patrocinadores }: SponsorGroupProps) {
     <div className="flex flex-col gap-3">
       <h3 className="text-muted font-semibold">{NIVEL_PATROCINIO_LABEL[nivel]}</h3>
       <ul className={cn("grid gap-3", nivel === "principal" ? "sm:grid-cols-2" : "grid-cols-2 md:grid-cols-4")}>
-        {patrocinadores.map((patrocinador) => (
-          <SponsorCard key={patrocinador.id} patrocinador={patrocinador} />
+        {patrocinadores.map((patrocinador, index) => (
+          <SponsorCard key={patrocinador.id} order={index} patrocinador={patrocinador} />
         ))}
       </ul>
     </div>

@@ -25,12 +25,12 @@ export function LojaView({ produtos }: LojaViewProps) {
   return (
     <>
       <ul className="grid gap-3 sm:grid-cols-2">
-        {produtos.map((produto) => (
-          <ProdutoCard key={produto.id} produto={produto} />
+        {produtos.map((produto, index) => (
+          <ProdutoCard key={produto.id} order={index} produto={produto} />
         ))}
       </ul>
       {itens.length > 0 && (
-        <div className="sticky bottom-24 z-20 md:bottom-6">
+        <div className="animate-rise sticky bottom-24 z-20 md:bottom-6">
           <Button block className="justify-between shadow-xl" onClick={() => setIsOpen(true)}>
             <span className="flex items-center gap-2.5">
               <ShoppingBag aria-hidden="true" /> Fazer pedido

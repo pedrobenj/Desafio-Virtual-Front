@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProgressBar } from "@/components/motion/progress-bar";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { Badge } from "@/components/ui/badge";
 import { DESAFIO_STATUS_LABEL } from "@/enums/desafio-status.enum";
 import { INSCRICAO_STATUS_LABEL } from "@/enums/inscricao-status.enum";
@@ -9,16 +10,17 @@ import type { PainelInscricao } from "@/types/painel.interface";
 
 interface InscricaoCardProps {
   inscricao: PainelInscricao;
+  order: number;
 }
 
-export function InscricaoCard({ inscricao }: InscricaoCardProps) {
+export function InscricaoCard({ inscricao, order }: InscricaoCardProps) {
   const { desafio, progresso, status } = inscricao;
   const isActive = status === "pago" || status === "cortesia";
   return (
-    <li>
+    <RevealOnScroll as="li" order={order}>
       <Link
         href={status === "aguardando_pagamento" ? `/inscricao/${inscricao.codigo}` : `/painel/${inscricao.codigo}`}
-        className="bg-surface rounded-card flex h-full flex-col gap-2 p-[18px] transition-transform active:scale-[.98]"
+        className="bg-surface rounded-card flex h-full flex-col gap-2 p-[18px] transition-transform duration-200 hover:-translate-y-1 active:scale-[.98]"
       >
         <Badge tone={isActive ? desafioTone[desafio.status] : inscricaoTone[status]} className="self-start">
           {isActive ? DESAFIO_STATUS_LABEL[desafio.status] : INSCRICAO_STATUS_LABEL[status]}
@@ -33,6 +35,6 @@ export function InscricaoCard({ inscricao }: InscricaoCardProps) {
           <strong>{formatPercent(Math.floor(progresso.percentual))}</strong>
         </span>
       </Link>
-    </li>
+    </RevealOnScroll>
   );
 }

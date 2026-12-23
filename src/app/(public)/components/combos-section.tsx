@@ -27,8 +27,8 @@ export async function CombosSection() {
         <p className="text-muted text-[17px]">Vários desafios em uma inscrição só, pagando menos.</p>
       </div>
       <ul className="grid gap-4 sm:grid-cols-2">
-        {combos.slice(0, LIMIT).map((combo) => (
-          <ComboCard key={combo.id} combo={combo} />
+        {combos.slice(0, LIMIT).map((combo, index) => (
+          <ComboCard key={combo.id} order={index} combo={combo} />
         ))}
       </ul>
       {combos.length > LIMIT && (

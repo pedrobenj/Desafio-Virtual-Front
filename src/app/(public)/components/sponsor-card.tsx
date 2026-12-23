@@ -1,12 +1,14 @@
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { cn } from "@/lib/utils/cn";
 import type { Patrocinador } from "@/types/patrocinador.interface";
 
 interface SponsorCardProps {
   patrocinador: Patrocinador;
+  order: number;
 }
 
 /** Fundo branco para qualquer logo aparecer bem. Sem logo, entra o nome. */
-export function SponsorCard({ patrocinador }: SponsorCardProps) {
+export function SponsorCard({ patrocinador, order }: SponsorCardProps) {
   const { nome, nivel, logoUrl, siteUrl } = patrocinador;
   const isMain = nivel === "principal";
   const classes = cn(
@@ -21,15 +23,15 @@ export function SponsorCard({ patrocinador }: SponsorCardProps) {
     <span className={cn("display min-w-0", isMain ? "text-[32px]" : "text-xl")}>{nome}</span>
   );
   return (
-    <li>
+    <RevealOnScroll as="li" order={order}>
       {siteUrl ? (
-        <a href={siteUrl} target="_blank" rel="sponsored noopener noreferrer" className={cn(classes, "transition-transform active:scale-[.98]")}>
+        <a href={siteUrl} target="_blank" rel="sponsored noopener noreferrer" className={cn(classes, "transition-transform duration-200 hover:-translate-y-1 active:scale-[.98]")}>
           {content}
           <span className="sr-only"> (abre o site em outra aba)</span>
         </a>
       ) : (
         <div className={classes}>{content}</div>
       )}
-    </li>
+    </RevealOnScroll>
   );
 }

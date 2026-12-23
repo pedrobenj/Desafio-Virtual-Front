@@ -33,8 +33,8 @@ export async function PainelLista() {
         <p className="text-muted">{painel.participante.whatsappMascarado}</p>
       </div>
       <ul className="grid gap-3 md:grid-cols-2">
-        {painel.inscricoes.map((inscricao) => (
-          <InscricaoCard key={inscricao.codigo} inscricao={inscricao} />
+        {painel.inscricoes.map((inscricao, index) => (
+          <InscricaoCard key={inscricao.codigo} order={index} inscricao={inscricao} />
         ))}
       </ul>
       <MedalCollection inscricoes={painel.inscricoes} />

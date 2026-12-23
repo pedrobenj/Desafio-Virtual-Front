@@ -9,7 +9,7 @@ export const metadata: Metadata = { title: "Loja" };
 export default function LojaPage() {
   return (
     <PageShell>
-      <h1 className="display text-[38px]">Complete sua coleção</h1>
+      <h1 className="display animate-rise text-[38px]">Complete sua coleção</h1>
       <p className="text-muted text-[17px]">Medalhas de outras edições e produtos do desafio. A compra não gera inscrição nem km.</p>
       <Suspense fallback={<SkeletonList count={4} className="sm:grid sm:grid-cols-2" />}>
         <LojaLoader />

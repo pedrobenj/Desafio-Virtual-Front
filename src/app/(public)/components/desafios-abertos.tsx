@@ -11,8 +11,8 @@ export async function DesafiosAbertos() {
   }
   return (
     <ul className="grid gap-4 sm:grid-cols-2">
-      {items.map((desafio) => (
-        <DesafioCard key={desafio.id} desafio={desafio} />
+      {items.map((desafio, index) => (
+        <DesafioCard key={desafio.id} order={index} desafio={desafio} />
       ))}
     </ul>
   );

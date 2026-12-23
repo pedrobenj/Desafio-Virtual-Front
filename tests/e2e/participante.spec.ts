@@ -109,3 +109,28 @@ test("compra o combo e entra em todos os desafios", async ({ page }) => {
   await expect(page.getByRole("link", { name: /Cores de Janeiro/ })).toBeVisible();
   await expect(page.getByRole("link", { name: /Trilha Verde/ })).toBeVisible();
 });
+
+test("seções aparecem ao rolar a página", async ({ page }) => {
+  await page.goto("/");
+  const step = page.getByRole("listitem").filter({ hasText: "Conquiste" });
+  await expect(step).toHaveCSS("opacity", "0");
+  await step.scrollIntoViewIfNeeded();
+  await expect(step).toHaveCSS("opacity", "1");
+});
+
+test("quem pede menos movimento vê tudo sem animação", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.goto("/");
+  await page.waitForLoadState("networkidle");
+  await expect(page.getByRole("listitem").filter({ hasText: "Conquiste" })).toHaveCSS("opacity", "1");
+  // Sobra só a troca de opacidade, que termina sozinha: nada se desloca nem se repete.
+  const moving = await page.evaluate(() =>
+    document
+      .getAnimations()
+      .filter((item) => item.playState === "running" && item.effect instanceof KeyframeEffect)
+      .flatMap((item) => (item.effect as KeyframeEffect).getKeyframes())
+      .filter((frame) => "transform" in frame || "translate" in frame || "scale" in frame || "rotate" in frame).length,
+  );
+  expect(moving).toBe(0);
+  await expect.poll(() => page.evaluate(() => document.getAnimations().filter((item) => item.playState === "running").length)).toBe(0);
+});

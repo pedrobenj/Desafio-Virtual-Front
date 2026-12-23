@@ -1,8 +1,9 @@
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { ChallengeCover } from "@/components/brand/challenge-cover";
-import { Medal } from "@/components/brand/medal";
 import { BackLink } from "@/components/layout/back-link";
+import { MedalSpin } from "@/components/motion/medal-spin";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
@@ -31,7 +32,7 @@ export async function DesafioDetalheView({ params }: DesafioDetalheViewProps) {
           <div className="rounded-card h-44 overflow-hidden md:h-72">
             <ChallengeCover capa={desafio.capa} />
           </div>
-          <div className="flex flex-col gap-3">
+          <div className="animate-rise flex flex-col gap-3">
             <Badge tone={desafioTone[desafio.status]} className="self-start">
               {DESAFIO_STATUS_LABEL[desafio.status]}
             </Badge>
@@ -44,10 +45,10 @@ export async function DesafioDetalheView({ params }: DesafioDetalheViewProps) {
           <Card className="flex flex-col gap-3">
             <SectionTitle>Escolha sua meta</SectionTitle>
             <ul className="flex flex-wrap gap-2">
-              {desafio.metasMetros.map((meta) => (
-                <li key={meta} className="bg-surface-muted rounded-full px-4 py-2 font-bold">
+              {desafio.metasMetros.map((meta, index) => (
+                <RevealOnScroll as="li" effect="pop" order={index} key={meta} className="bg-surface-muted rounded-full px-4 py-2 font-bold">
                   {formatKm(meta)}
-                </li>
+                </RevealOnScroll>
               ))}
             </ul>
             <p className="text-muted">Modalidades: {desafio.modalidades.map((item) => MODALIDADE_LABEL[item].toLowerCase()).join(" e ")}.</p>
@@ -56,7 +57,7 @@ export async function DesafioDetalheView({ params }: DesafioDetalheViewProps) {
         </div>
         <Card className="bg-brand flex flex-col gap-4 lg:sticky lg:top-6">
           <div className="-mt-4 flex items-center gap-4">
-            <Medal ilustracao={desafio.capa.ilustracao} className="w-28 flex-none" />
+            <MedalSpin ilustracao={desafio.capa.ilustracao} className="w-28 flex-none" />
             <div>
               <strong className="display text-[42px] leading-none">{formatMoney(desafio.precoCentavos)}</strong>
               <p className="text-lilac mt-1">{seatsLabel(desafio)}</p>

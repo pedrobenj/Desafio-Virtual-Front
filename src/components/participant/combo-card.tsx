@@ -1,5 +1,6 @@
 import Link from "next/link";
 import { ProductArt } from "@/components/brand/product-art";
+import { RevealOnScroll } from "@/components/motion/reveal-on-scroll";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { formatMoney, formatPeriod } from "@/lib/utils/format";
@@ -7,11 +8,12 @@ import type { ComboPublico } from "@/types/combo-publico.interface";
 
 interface ComboCardProps {
   combo: ComboPublico;
+  order: number;
 }
 
-export function ComboCard({ combo }: ComboCardProps) {
+export function ComboCard({ combo, order }: ComboCardProps) {
   return (
-    <li className="bg-surface rounded-card flex flex-col gap-4 p-[18px]">
+    <RevealOnScroll as="li" order={order} className="bg-surface rounded-card flex flex-col gap-4 p-[18px]">
       <div className="flex flex-wrap items-start justify-between gap-2">
         <h3 className="display text-[28px] leading-none">{combo.nome}</h3>
         {combo.economiaCentavos > 0 && <Badge tone="success">Economize {formatMoney(combo.economiaCentavos)}</Badge>}
@@ -38,6 +40,6 @@ export function ComboCard({ combo }: ComboCardProps) {
           Quero este combo
         </Link>
       </Button>
-    </li>
+    </RevealOnScroll>
   );
 }

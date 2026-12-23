@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { ScrollProgress } from "@/components/motion/scroll-progress";
 import { SkeletonList } from "@/components/ui/skeleton-list";
 import { SectionTitle } from "@/components/ui/section-title";
 import { CombosSection } from "./components/combos-section";
@@ -11,6 +12,7 @@ import { Sponsors } from "./components/sponsors";
 export default function HomePage() {
   return (
     <>
+      <ScrollProgress />
       <Hero />
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-5 sm:px-6 md:py-10 lg:grid-cols-[minmax(0,1fr)_360px] lg:items-start">
         <div className="lg:sticky lg:top-6 lg:order-2">
