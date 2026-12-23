@@ -5,6 +5,7 @@ import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PublicHeaderLinks } from "./public-header-links";
 import { SiteLogo } from "./site-logo";
+import { ThemeToggle } from "./theme-toggle";
 
 /** Só no computador: no celular a navegação fica embaixo, perto do polegar. */
 export function PublicHeader() {
@@ -20,6 +21,7 @@ export function PublicHeader() {
           <Suspense>
             <PublicHeaderLinks />
           </Suspense>
+          <ThemeToggle />
           <Button asChild variant="outline" size="sm">
             <Link href="/admin" prefetch={false} rel="nofollow">
               <LockKeyhole aria-hidden="true" /> Organizador

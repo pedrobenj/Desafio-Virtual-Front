@@ -25,7 +25,7 @@ export function DrawStage({ sorteio, isDrawing, isRevealing, isNew, elegiveis, s
   const isBusy = isDrawing || isRevealing;
   const winner = isBusy ? null : sorteio;
   return (
-    <section aria-live="polite" className="bg-brand rounded-card relative flex min-h-56 flex-col items-center justify-center gap-2 overflow-hidden p-6 text-center text-white">
+    <section aria-live="polite" className="bg-panel rounded-card relative flex min-h-56 flex-col items-center justify-center gap-2 overflow-hidden p-6 text-center text-white">
       {isNew && winner && <Confetti key={`confete-${winner.id}`} pieces={24} />}
       <span className="text-lilac text-lg">{isBusy ? "Sorteando..." : winner ? "Quem ganhou foi" : "Pronto para sortear"}</span>
       {isDrawing ? (

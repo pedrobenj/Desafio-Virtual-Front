@@ -20,7 +20,7 @@ export function StepMeta({ desafio }: StepMetaProps) {
   return (
     <>
       <h1 className="display text-[38px]">Qual é a sua meta?</h1>
-      <Card className="bg-brand flex items-center gap-4 pt-0">
+      <Card className="bg-panel on-panel flex items-center gap-4 pt-0">
         <Medal ilustracao={desafio.capa.ilustracao} className="w-28 flex-none" />
         <div>
           <strong className="display text-[46px] leading-none">{formatKm(meta)}</strong>

@@ -2,6 +2,7 @@ import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { Providers } from "@/components/layout/providers";
 import { env } from "@/lib/env";
+import { THEME_SCRIPT } from "@/lib/utils/theme";
 import "./globals.css";
 
 const barlow = Barlow({
@@ -40,8 +41,9 @@ export const viewport: Viewport = { themeColor: "#000000", viewportFit: "cover" 
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="pt-BR" className={`${barlow.variable} ${barlowCondensed.variable}`}>
+    <html lang="pt-BR" suppressHydrationWarning className={`${barlow.variable} ${barlowCondensed.variable}`}>
       <body className="min-h-dvh">
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <Providers isMock={env.USE_MOCK_API}>{children}</Providers>
       </body>
     </html>

@@ -61,7 +61,7 @@ export function ResultadoCard({ premiacao, onPublished }: ResultadoCardProps) {
     },
   );
   return (
-    <section className="bg-brand rounded-card relative flex flex-col gap-2 overflow-hidden p-5 text-white">
+    <section className="bg-panel rounded-card relative flex flex-col gap-2 overflow-hidden p-5 text-white">
       {publish.isSuccess && <Confetti pieces={24} />}
       <strong className="display text-[32px]">{title}</strong>
       <p className="text-lilac">{text}</p>

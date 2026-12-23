@@ -11,7 +11,7 @@ interface DeliveryCardProps {
 export function DeliveryCard({ entrega }: DeliveryCardProps) {
   return (
     <Card className="flex items-center gap-4">
-      <Truck className="text-highlight size-8 flex-none" aria-hidden="true" />
+      <Truck className="text-accent size-8 flex-none" aria-hidden="true" />
       <div>
         <strong className="text-lg">Medalha: {ENTREGA_STATUS_LABEL[entrega.status].toLowerCase()}</strong>
         <p className="text-muted">

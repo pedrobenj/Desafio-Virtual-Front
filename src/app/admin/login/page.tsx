@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { BackLink } from "@/components/layout/back-link";
+import { ThemeToggle } from "@/components/layout/theme-toggle";
 import { SiteLogo } from "@/components/layout/site-logo";
 import { Reveal } from "@/components/motion/reveal";
 import { LoginForm } from "./components/login-form";
@@ -10,7 +11,7 @@ export const metadata: Metadata = { title: "Entrar" };
 
 export default function LoginPage() {
   return (
-    <main className="grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-1">
+    <main className="bg-tint grid min-h-dvh grid-rows-[auto_1fr] lg:grid-cols-[minmax(0,1.15fr)_minmax(0,1fr)] lg:grid-rows-1">
       <LoginHero
         logo={
           <Suspense>
@@ -27,8 +28,9 @@ export default function LoginPage() {
           <Suspense>
             <LoginForm />
           </Suspense>
-          <div className="flex justify-center">
+          <div className="flex items-center justify-between">
             <BackLink href="/">Voltar ao site</BackLink>
+            <ThemeToggle variant="full" />
           </div>
         </Reveal>
       </section>

@@ -1,23 +1,50 @@
 @import "tailwindcss";
 
-/* Tokens. Um tema só, de fundo preto, no site, no painel do participante e no admin. */
+/* Tokens. Escuro é o padrão; o claro entra com data-theme="light" no <html>. */
 :root {
   --surface: #191731;
   --surface-muted: #2a2749;
   --background: #000000;
+  --tint: #000000;
+  --panel: #2a2170;
   --ink: #ffffff;
   --muted: #bdb8e0;
   --line: #7670ad;
   --track: #38345f;
   --danger: #ffb199;
+  --accent: #ffc02e;
+  --accent-warm: #ff8a3d;
   --edge: transparent;
   color-scheme: dark;
 }
+
+:root[data-theme="light"] {
+  --surface: #ffffff;
+  --surface-muted: #eceaf7;
+  --background: #f5f4fb;
+  --tint: #e6e1fa;
+  --panel: #5145a8;
+  --ink: #171433;
+  --muted: #5d5979;
+  --line: #9089bb;
+  --track: #dedaf0;
+  --danger: #a8281e;
+  --accent: #5145a8;
+  --accent-warm: #b53c00;
+  --edge: #dad6ec;
+  color-scheme: light;
+}
+
+@custom-variant light (&:where([data-theme="light"], [data-theme="light"] *));
 
 @theme inline {
   --color-surface: var(--surface);
   --color-surface-muted: var(--surface-muted);
   --color-background: var(--background);
+  --color-tint: var(--tint);
+  --color-panel: var(--panel);
+  --color-accent: var(--accent);
+  --color-accent-warm: var(--accent-warm);
   --color-ink: var(--ink);
   --color-muted: var(--muted);
   --color-line: var(--line);
@@ -125,6 +152,15 @@
   font-style: italic;
   font-weight: 800;
   line-height: 1.05;
+}
+
+/* Quadro roxo: por cima dele o texto é claro nos dois temas. */
+@utility on-panel {
+  --ink: #ffffff;
+  --muted: #d5d0f2;
+  --surface: rgb(255 255 255 / 0.1);
+  --line: #a9a2dc;
+  color: var(--ink);
 }
 
 @utility no-scrollbar {

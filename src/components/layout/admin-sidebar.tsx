@@ -7,6 +7,7 @@ import { PAPEL_LABEL } from "@/enums/papel.enum";
 import { cn } from "@/lib/utils/cn";
 import type { Administrador } from "@/types/administracao.interface";
 import { ADMIN_GROUPS, isAreaActive } from "./admin-areas";
+import { ThemeToggle } from "./theme-toggle";
 import { LogoutButton } from "./logout-button";
 
 interface AdminSidebarProps {
@@ -32,7 +33,7 @@ export function AdminSidebar({ admin, logo }: AdminSidebarProps) {
                   key={area.href}
                   href={area.href}
                   aria-current={isActive ? "page" : undefined}
-                  className={cn("rounded-xl px-3 py-2 font-semibold", isActive ? "bg-highlight text-brand-dark" : "hover:bg-white/10")}
+                  className={cn("rounded-xl px-3 py-2 font-semibold", isActive ? "bg-highlight text-brand-dark" : "hover:bg-surface-muted")}
                 >
                   {area.label}
                 </Link>
@@ -46,6 +47,7 @@ export function AdminSidebar({ admin, logo }: AdminSidebarProps) {
           {admin.nome}
           <span className="block text-muted">{PAPEL_LABEL[admin.papel]}</span>
         </p>
+        <ThemeToggle variant="full" />
         <Link href="/" className="flex min-h-11 items-center rounded-xl px-1 font-semibold hover:underline">
           Ver o site
         </Link>

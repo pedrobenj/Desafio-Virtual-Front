@@ -32,7 +32,7 @@ export function FaturamentoContent({ faturamento, mes, onMonthChange }: Faturame
         isSelected={(value) => value === mes}
         onSelect={onMonthChange}
       />
-      <section className="bg-brand rounded-card p-5 text-white">
+      <section className="bg-panel rounded-card p-5 text-white">
         <h2 className="text-lilac">{faturamento.mes ? `Recebido em ${monthLabel(faturamento.mes)}` : "Recebido no total"}</h2>
         <strong className="display block text-[42px]">{formatMoney(faturamento.totalCentavos)}</strong>
         <p className="text-lilac">

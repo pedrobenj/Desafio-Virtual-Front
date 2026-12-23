@@ -55,7 +55,7 @@ export async function DesafioDetalheView({ params }: DesafioDetalheViewProps) {
           </Card>
           <DesafioRules desafio={desafio} />
         </div>
-        <Card className="bg-brand flex flex-col gap-4 lg:sticky lg:top-6">
+        <Card className="bg-panel on-panel flex flex-col gap-4 lg:sticky lg:top-6">
           <div className="-mt-4 flex items-center gap-4">
             <MedalSpin ilustracao={desafio.capa.ilustracao} className="w-28 flex-none" />
             <div>

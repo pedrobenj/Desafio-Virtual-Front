@@ -25,7 +25,7 @@ export function DashboardContent({ desafioId }: DashboardContentProps) {
         const largestGoal = Math.max(...data.participantesPorMeta.map((item) => item.quantidade), 1);
         return (
           <>
-            <section className="bg-brand rounded-card p-5 text-white">
+            <section className="bg-panel rounded-card p-5 text-white">
               <p className="text-lilac">Quilômetros somados pelo grupo</p>
               <p className="whitespace-nowrap">
                 <strong className="display text-[56px] leading-none md:text-[72px]">
@@ -33,7 +33,7 @@ export function DashboardContent({ desafioId }: DashboardContentProps) {
                 </strong>
                 <span className="display text-cta-soft text-2xl"> km</span>
               </p>
-              <ProgressBar value={data.percentualTotal} className="bg-brand-soft my-3 h-2.5" />
+              <ProgressBar value={data.percentualTotal} className="bg-white/25 my-3 h-2.5" />
               <p>
                 {formatPercent(data.percentualTotal)} da meta total de {formatKm(data.metaTotalMetros, 0)}
               </p>

@@ -319,9 +319,11 @@ Marca: "Correr e Viver", com a assinatura "Desafio Virtual". Logos em `frontend/
 | `highlight` | `#FFC02E` | Medalha e conquista |
 | `sky` | `#2FB8FF` | Destaque sobre fundo escuro |
 | `chart` | `#2B7FD0` | Gráficos |
-| `background` | `#000000` | Fundo de todas as telas, no site e no admin. **[D]** 23/12/2026 |
+| `background` | `#000000` no escuro, `#F5F4FB` no claro | Fundo de todas as telas |
+| `panel` | `#2A2170` no escuro, `#5145A8` no claro | Quadros de destaque, sempre com texto claro (`on-panel`) |
 
 - Títulos em Barlow Condensed 800 itálico; texto em Barlow. Fontes por `next/font`.
+- **[D]** 23/12/2026: modo escuro (fundo preto) é o padrão e o claro é opcional, no site e no admin. A escolha fica no aparelho, com `ThemeToggle`. Toda tela nova é conferida nos dois.
 - Use tokens, não valores soltos. A marca do organizador vem de configuração, não fica fixa no componente.
 - Contraste AA. Status nunca só pela cor. Foco visível e navegação por teclado.
 

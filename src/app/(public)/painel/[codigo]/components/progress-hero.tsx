@@ -13,7 +13,7 @@ interface ProgressHeroProps {
 export function ProgressHero({ painel }: ProgressHeroProps) {
   const { progresso, ranking } = painel;
   return (
-    <section className="bg-brand relative overflow-hidden rounded-[26px] px-[18px] pt-[18px] pb-2">
+    <section className="bg-panel on-panel relative overflow-hidden rounded-[26px] px-[18px] pt-[18px] pb-2">
       <h1 className="sr-only">Meu progresso no {painel.desafio.nome}</h1>
       <div className="flex items-start justify-between gap-2">
         <div className="min-w-0">
