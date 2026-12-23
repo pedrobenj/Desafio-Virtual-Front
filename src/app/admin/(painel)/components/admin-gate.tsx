@@ -16,9 +16,9 @@ export async function AdminGate({ children }: AdminGateProps) {
       <a href="#conteudo" className="bg-highlight text-brand-dark sr-only z-50 rounded-xl p-3 font-bold focus:not-sr-only focus:fixed focus:top-2 focus:left-2">
         Pular para o conteúdo
       </a>
-      <AdminSidebar admin={admin} logo={<SiteLogo className="text-[24px]" />} />
+      <AdminSidebar admin={admin} logo={<SiteLogo className="h-20" />} />
       <div className="min-w-0">
-        <AdminHeader logo={<SiteLogo stacked className="text-right text-[15px]" />} />
+        <AdminHeader logo={<SiteLogo variant="symbol" />} />
         <main id="conteudo" className="mx-auto flex max-w-6xl flex-col gap-4 px-4 pt-4 pb-32 md:px-8 md:pt-6 lg:pb-12">
           {children}
         </main>

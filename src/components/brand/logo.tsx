@@ -1,24 +1,31 @@
+import Image from "next/image";
 import { cn } from "@/lib/utils/cn";
 import type { Organizador } from "@/types/organizador.interface";
 
+/** Versões para fundo escuro. As outras (fundo claro, uma cor) estão em `public/brand`. */
+const FILES = {
+  horizontal: { src: "/brand/logo-on-dark.svg", width: 278, height: 120, className: "h-16" },
+  inline: { src: "/brand/logo-inline-on-dark.svg", width: 251, height: 48, className: "h-10" },
+  symbol: { src: "/brand/symbol-on-dark.svg", width: 91, height: 96, className: "h-11" },
+} as const;
+
 interface LogoProps {
   organizador: Organizador;
-  stacked?: boolean;
+  variant?: keyof typeof FILES;
   className?: string;
 }
 
-/** Provisório, em texto, até chegar o arquivo do logo. A marca vem da configuração do organizador. */
-export function Logo({ organizador, stacked = false, className }: LogoProps) {
-  const [first = "", ...rest] = organizador.nome.split(" ");
+/** O nome vem da configuração do organizador; os arquivos ainda são os do primeiro. */
+export function Logo({ organizador, variant = "horizontal", className }: LogoProps) {
+  const file = FILES[variant];
   return (
-    <span className={cn("display text-sky block text-[21px] leading-[.9]", className)}>
-      <span className="uppercase">
-        {first}
-        {stacked ? <br /> : " "}
-        <span className="text-white">{rest.join(" ")}</span>
-      </span>
-      <br />
-      <span className="text-cta-soft text-[.76em]">{organizador.assinatura}</span>
-    </span>
+    <Image
+      src={file.src}
+      alt={organizador.nome}
+      width={file.width}
+      height={file.height}
+      loading="eager"
+      className={cn("block w-auto", file.className, className)}
+    />
   );
 }

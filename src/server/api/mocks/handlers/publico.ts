@@ -108,8 +108,8 @@ export function takeStock(pedido: MockPedido) {
 
 export const publicoRoutes = [
   route("GET /organizador", { auth: "publico" }, () => ({
-    nome: "Desafio Virtual",
-    assinatura: "Correr e Viver",
+    nome: "Correr e Viver",
+    assinatura: "Desafio Virtual",
   })),
 
   route("GET /desafios", { auth: "publico" }, () =>

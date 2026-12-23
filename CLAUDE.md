@@ -307,7 +307,9 @@ Componentes de uma tela ficam em `components/` ao lado da rota.
 - Perder a conexão não apaga o que foi digitado.
 - Meta: Lighthouse mobile ≥ 90 nas páginas públicas.
 
-### Identidade visual [P: protótipo; falta o logo]
+### Identidade visual [P: protótipo]
+
+Marca: "Correr e Viver", com a assinatura "Desafio Virtual". Logos em `frontend/public/brand`, ícones em `public/icons`, imagem de compartilhamento em `public/og`. Na tela, use `SiteLogo` (`horizontal`, `inline` ou `symbol`).
 
 | Token | Valor | Uso |
 |---|---|---|
@@ -397,7 +399,7 @@ Não comece uma fase com a anterior quebrada.
 **Com o cliente**
 1. Frete incluso ou à parte. O preço visto no sistema atual foi R$ 49,99.
 2. Conferência das telas que não aparecem nos vídeos.
-3. Arquivo do logo, textos, regulamento e política de privacidade.
+3. Textos, regulamento e política de privacidade.
 4. Conta do provedor de pagamento e domínio.
 5. Como exportar os dados do sistema atual.
 6. Uso de personagens conhecidos nos nomes e medalhas (Batman, Flash e outros). Pode exigir licença dos donos da marca; confirmar antes de divulgar.

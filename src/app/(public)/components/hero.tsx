@@ -13,9 +13,9 @@ export function Hero() {
           <Medal ilustracao="noite" className="block w-full" />
         </div>
         <div className="relative flex flex-col items-start gap-6 md:max-w-md">
-          <div className="min-h-[62px] md:hidden">
+          <div className="min-h-16 md:hidden">
             <Suspense>
-              <SiteLogo stacked className="text-[25px]" />
+              <SiteLogo />
             </Suspense>
           </div>
           <Reveal>

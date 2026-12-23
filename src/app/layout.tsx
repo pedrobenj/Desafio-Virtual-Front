@@ -20,9 +20,20 @@ const barlowCondensed = Barlow_Condensed({
 
 export const metadata: Metadata = {
   metadataBase: new URL(env.NEXT_PUBLIC_SITE_URL),
-  title: { default: "Desafio Virtual", template: "%s | Desafio Virtual" },
+  title: { default: "Correr e Viver | Desafio Virtual", template: "%s | Correr e Viver" },
   description: "Escolha sua meta, corra, caminhe ou pedale no seu ritmo e receba sua medalha.",
-  openGraph: { locale: "pt_BR", type: "website", siteName: "Desafio Virtual" },
+  manifest: "/site.webmanifest",
+  icons: {
+    icon: { url: "/icons/icon.svg", type: "image/svg+xml", sizes: "any" },
+    apple: "/icons/apple-touch-icon.png",
+  },
+  openGraph: {
+    locale: "pt_BR",
+    type: "website",
+    siteName: "Correr e Viver",
+    images: { url: "/og/og-image.png", width: 1200, height: 630, alt: "Correr e Viver, desafio virtual" },
+  },
+  twitter: { card: "summary_large_image" },
 };
 
 export const viewport: Viewport = { themeColor: "#171433", viewportFit: "cover" };

@@ -20,7 +20,7 @@ export function LoginHero({ logo }: LoginHeroProps) {
         <span className="bg-highlight w-8 lg:w-20" />
         <span className="bg-cta w-8 lg:w-20" />
       </div>
-      <div aria-hidden="true" className="absolute top-0 right-5 w-40 lg:right-[14%] lg:w-72">
+      <div aria-hidden="true" className="absolute top-0 -right-3 w-36 sm:right-5 sm:w-40 lg:right-10 lg:w-72 xl:right-[14%]">
         <HangingMedal />
       </div>
       <div className="relative flex h-full flex-col justify-between gap-8 px-5 pt-8 pb-7 sm:px-8 lg:p-14">

@@ -12,8 +12,8 @@ export function PublicHeader() {
     <header className="bg-night-deep hidden md:block">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-6 py-4">
         <Link href="/" aria-label="Página inicial">
-          <Suspense fallback={<Skeleton className="h-9 w-40" />}>
-            <SiteLogo />
+          <Suspense fallback={<Skeleton className="h-10 w-52" />}>
+            <SiteLogo variant="inline" />
           </Suspense>
         </Link>
         <div className="flex items-center gap-3">

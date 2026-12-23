@@ -23,8 +23,8 @@ export function PublicFooter() {
         </div>
         <div className="mx-auto grid max-w-6xl gap-7 px-4 pt-8 pb-32 sm:px-6 md:grid-cols-[minmax(0,1fr)_380px] md:items-center md:py-10">
           <div className="flex flex-col gap-4">
-            <Suspense fallback={<Skeleton className="h-9 w-40" />}>
-              <SiteLogo />
+            <Suspense fallback={<Skeleton className="h-20 w-46" />}>
+              <SiteLogo className="h-20 self-start" />
             </Suspense>
             <p className="text-muted text-[17px]">Cada km conta. Corra, caminhe ou pedale no seu ritmo.</p>
             <nav aria-label="Rodapé" className="-mx-2 flex flex-wrap gap-x-2">

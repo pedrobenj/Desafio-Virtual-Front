@@ -14,7 +14,7 @@ export default function LoginPage() {
       <LoginHero
         logo={
           <Suspense>
-            <SiteLogo stacked className="text-[30px] lg:text-[38px]" />
+            <SiteLogo className="h-[74px] lg:h-20 xl:h-24" />
           </Suspense>
         }
       />
