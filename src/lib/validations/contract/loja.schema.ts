@@ -1,7 +1,7 @@
 import { z } from "zod";
 import { FORMA_PAGAMENTO } from "@/enums/forma-pagamento.enum";
 import { ILUSTRACAO_DESAFIO, ILUSTRACAO_PRODUTO } from "@/enums/ilustracao.enum";
-import { PEDIDO_STATUS } from "@/enums/pedido-status.enum";
+import { PEDIDO_LOTE_STATUS, PEDIDO_STATUS } from "@/enums/pedido-status.enum";
 import { REGIAO } from "@/enums/regiao.enum";
 import {
   centavosSchema,
@@ -13,6 +13,7 @@ import {
   whatsappSchema,
 } from "./common.schema";
 import { enderecoRequestSchema } from "./endereco.schema";
+import { idsLoteSchema } from "./lote.schema";
 import { cobrancaSchema } from "./inscricao.schema";
 
 export const produtoVitrineSchema = z.object({
@@ -98,5 +99,10 @@ export const filtroPedidosSchema = z.strictObject({
 
 export const mudarStatusPedidoRequestSchema = z.strictObject({
   status: z.enum(PEDIDO_STATUS),
+  statusEsperado: z.enum(PEDIDO_STATUS),
+});
+export const mudarStatusPedidosRequestSchema = z.strictObject({
+  ids: idsLoteSchema,
+  status: z.enum(PEDIDO_LOTE_STATUS),
   statusEsperado: z.enum(PEDIDO_STATUS),
 });

@@ -15,8 +15,8 @@ import { useEntregas } from "@/hooks/data/use-entregas";
 import { useExport } from "@/hooks/data/use-export";
 import { formatNumber, pluralize } from "@/lib/utils/format";
 import { useRelatorioStore } from "@/stores/relatorio.store";
-import { CidadeCard } from "./cidade-card";
 import { EntregaFilterDialog } from "./entrega-filter-dialog";
+import { EntregasList } from "./entregas-list";
 
 const SHORTCUTS = [
   { value: "todas", label: "Todas" },
@@ -70,7 +70,6 @@ export function EntregasReport({ desafioId }: EntregasReportProps) {
       >
         {(data) => {
           const { resumo } = data;
-          const cidades = [...Map.groupBy(data.items, (item) => [item.cidade, item.uf].filter(Boolean).join(", "))];
           return (
             <>
               <p className="text-muted">
@@ -85,11 +84,7 @@ export function EntregasReport({ desafioId }: EntregasReportProps) {
                   </StatCard>
                 ))}
               </StatGrid>
-              <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
-                {cidades.map(([cidade, entregas]) => (
-                  <CidadeCard key={cidade} cidade={cidade} entregas={entregas} showDesafio={!desafioId} />
-                ))}
-              </div>
+              <EntregasList entregas={data.items} showDesafio={!desafioId} scope={JSON.stringify(filter)} />
               <LoadMore hasMore={query.hasNextPage} isLoading={query.isFetchingNextPage} onLoad={() => void query.fetchNextPage()} />
             </>
           );

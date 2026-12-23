@@ -1,12 +1,13 @@
 import "server-only";
 import { randomInt } from "node:crypto";
-import { ENTREGA_STATUS } from "@/enums/entrega-status.enum";
+import { ENTREGA_STATUS, type EntregaStatus } from "@/enums/entrega-status.enum";
 import { SITUACAO_PARTICIPACAO } from "@/enums/situacao-participacao.enum";
 import {
   editarPremioRequestSchema,
   filtroClassificacaoSchema,
   filtroEntregasSchema,
   mudarStatusEntregaRequestSchema,
+  mudarStatusEntregasRequestSchema,
   publicarPremiacaoRequestSchema,
 } from "@/lib/validations/contract/resultado.schema";
 import { regiaoOf } from "@/lib/utils/uf";
@@ -14,7 +15,7 @@ import type { Modalidade } from "@/enums/modalidade.enum";
 import type { Entrega, FiltroEntregas } from "@/types/resultado.interface";
 import { mockInstant } from "../clock";
 import type { MockDesafio, MockInscricao, MockPremiacao } from "../entities.interface";
-import { conflict, notFound, paginate, parseQuery, route, ruleError } from "../http";
+import { applyBatch, conflict, notFound, paginate, parseQuery, route, ruleError } from "../http";
 import {
   defaultCategory,
   desafioById,
@@ -107,6 +108,16 @@ export function listEntregas(filter: FiltroEntregas) {
     )
     .sort((a, b) => a.cidade.localeCompare(b.cidade, "pt-BR") || a.participanteNome.localeCompare(b.participanteNome, "pt-BR"));
   return { base, items };
+}
+
+function changeDelivery(id: string, status: EntregaStatus, expected: EntregaStatus): MockInscricao {
+  const inscricao = inscricaoById(id);
+  if (inscricao.entregaStatus !== expected) throw conflict();
+  if (status !== "pendente" && !isCompleted(inscricao)) {
+    throw ruleError("META_NAO_CONCLUIDA", "A medalha só é enviada depois que a meta é concluída.");
+  }
+  inscricao.entregaStatus = status;
+  return inscricao;
 }
 
 export const resultadosRoutes = [
@@ -221,13 +232,10 @@ export const resultadosRoutes = [
     "PATCH /admin/entregas/:inscricaoId/status",
     { auth: "admin", body: mudarStatusEntregaRequestSchema },
     ({ params, body }) => {
-      const inscricao = inscricaoById(params.inscricaoId!);
-      if (inscricao.entregaStatus !== body.statusEsperado) throw conflict();
-      if (body.status !== "pendente" && !isCompleted(inscricao)) {
-        throw ruleError("META_NAO_CONCLUIDA", "A medalha só é enviada depois que a meta é concluída.");
-      }
-      inscricao.entregaStatus = body.status;
-      return toEntrega(inscricao);
+      return toEntrega(changeDelivery(params.inscricaoId!, body.status, body.statusEsperado));
     },
+  ),
+  route("PATCH /admin/entregas/status", { auth: "admin", body: mudarStatusEntregasRequestSchema }, ({ body }) =>
+    applyBatch(body.ids, (id) => changeDelivery(id, body.status, body.statusEsperado)),
   ),
 ];

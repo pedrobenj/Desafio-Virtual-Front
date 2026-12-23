@@ -17,8 +17,8 @@ import { toOptions } from "@/lib/utils/to-options";
 import { usePedidoFilterStore } from "@/stores/pedido-filter.store";
 import { EstadosCard } from "./estados-card";
 import { ExportPedidosDialog } from "./export-pedidos-dialog";
-import { PedidoCard } from "./pedido-card";
 import { PedidoFilterDialog } from "./pedido-filter-dialog";
+import { PedidosList } from "./pedidos-list";
 import { SeparacaoCard } from "./separacao-card";
 
 const STATUS_CHIPS = [{ value: null, label: "Todos" }, ...toOptions(PEDIDO_STATUS, PEDIDO_STATUS_LABEL)];
@@ -57,11 +57,7 @@ export function PedidosTab() {
               <SeparacaoCard itens={resumo.separacao} />
             </div>
             {items.length ? (
-              <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-                {items.map((pedido) => (
-                  <PedidoCard key={pedido.id} pedido={pedido} />
-                ))}
-              </ul>
+              <PedidosList pedidos={items} scope={JSON.stringify(filter)} />
             ) : (
               <EmptyState
                 title="Nenhum pedido"

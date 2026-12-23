@@ -68,6 +68,22 @@ export function parseQuery<S extends z.ZodType>(schema: S, query: Record<string,
   return parsed.data;
 }
 
+/** Aplica a mesma mudança a cada item. O que a regra recusa não impede os outros. */
+export function applyBatch(ids: string[], change: (id: string) => unknown) {
+  const alterados: string[] = [];
+  const recusados: string[] = [];
+  for (const id of new Set(ids)) {
+    try {
+      change(id);
+      alterados.push(id);
+    } catch (error) {
+      if (!(error instanceof MockHttpError)) throw error;
+      recusados.push(id);
+    }
+  }
+  return { alterados, recusados };
+}
+
 export function paginate<T>(items: T[], cursor: string | undefined, limit: number) {
   const start = Number(cursor ?? 0) || 0;
   const end = start + limit;

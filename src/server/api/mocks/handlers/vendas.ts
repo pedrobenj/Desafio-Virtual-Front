@@ -2,6 +2,7 @@ import "server-only";
 import {
   filtroPedidosSchema,
   mudarStatusPedidoRequestSchema,
+  mudarStatusPedidosRequestSchema,
   salvarProdutoRequestSchema,
 } from "@/lib/validations/contract/loja.schema";
 import {
@@ -10,12 +11,12 @@ import {
   mudarStatusCompraRequestSchema,
   salvarComboRequestSchema,
 } from "@/lib/validations/contract/venda.schema";
-import { PEDIDO_FLOW } from "@/enums/pedido-status.enum";
+import { PEDIDO_FLOW, type PedidoStatus } from "@/enums/pedido-status.enum";
 import { regiaoOf } from "@/lib/utils/uf";
 import type { FiltroPedidos } from "@/types/loja.interface";
 import type { FiltroComprasCombo } from "@/types/venda.interface";
 import type { MockCombo, MockCompraCombo, MockDesafio, MockPedido, MockProduto } from "../entities.interface";
-import { all, conflict, notFound, paginate, parseQuery, route, ruleError } from "../http";
+import { all, applyBatch, conflict, notFound, paginate, parseQuery, route, ruleError } from "../http";
 import { desafioById, desafioStatus, findOrThrow, holdsSeat, isMedalLow, isProductLow, isUnpaidFor, medalStock, participanteById } from "../rules";
 import { nextId, publicCode, store } from "../store";
 import { takeStock } from "./publico";
@@ -184,6 +185,17 @@ export function listComprasCombo({ status, semPagarDias }: FiltroComprasCombo) {
   });
 }
 
+function advanceOrder(id: string, status: PedidoStatus, expected: PedidoStatus): MockPedido {
+  const pedido = findOrThrow(store().pedidos, id, "Pedido");
+  if (pedido.status !== expected) throw conflict();
+  const flow: readonly string[] = PEDIDO_FLOW;
+  const isNext = flow.indexOf(status) === flow.indexOf(pedido.status) + 1;
+  if (!isNext) throw ruleError("TRANSICAO_INVALIDA", "O pedido não pode ir para essa etapa.");
+  if (status === "pago") takeStock(pedido);
+  pedido.status = status;
+  return pedido;
+}
+
 export const vendasRoutes = [
   route("GET /admin/medalhas", { auth: "admin" }, () => {
     const items = store().desafios.map(toMedalha);
@@ -319,14 +331,10 @@ export const vendasRoutes = [
     "PATCH /admin/pedidos/:id/status",
     { auth: "admin", body: mudarStatusPedidoRequestSchema },
     ({ params, body }) => {
-      const pedido = findOrThrow(store().pedidos, params.id!, "Pedido");
-      if (pedido.status !== body.statusEsperado) throw conflict();
-      const flow: readonly string[] = PEDIDO_FLOW;
-      const isNext = flow.indexOf(body.status) === flow.indexOf(pedido.status) + 1;
-      if (!isNext) throw ruleError("TRANSICAO_INVALIDA", "O pedido não pode ir para essa etapa.");
-      if (body.status === "pago") takeStock(pedido);
-      pedido.status = body.status;
-      return toPedido(pedido);
+      return toPedido(advanceOrder(params.id!, body.status, body.statusEsperado));
     },
+  ),
+  route("PATCH /admin/pedidos/status", { auth: "admin", body: mudarStatusPedidosRequestSchema }, ({ body }) =>
+    applyBatch(body.ids, (id) => advanceOrder(id, body.status, body.statusEsperado)),
   ),
 ];

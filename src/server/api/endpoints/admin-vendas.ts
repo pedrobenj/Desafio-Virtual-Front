@@ -1,4 +1,5 @@
 import "server-only";
+import { loteSchema } from "@/lib/validations/contract/lote.schema";
 import { semConteudoSchema } from "@/lib/validations/contract/common.schema";
 import {
   pedidoAdminSchema,
@@ -15,6 +16,8 @@ import {
   medalhaSchema,
   medalhasSchema,
 } from "@/lib/validations/contract/venda.schema";
+import type { PedidoStatus } from "@/enums/pedido-status.enum";
+import type { MudarStatusLote } from "@/types/lote.interface";
 import type { FiltroPedidos, MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
 import type {
   EditarMedalhaRequest,
@@ -55,3 +58,5 @@ export const listPedidos = (query: FiltroPedidos) =>
   adminRequest({ path: "/admin/pedidos", query, schema: pedidosAdminSchema });
 export const changePedidoStatus = (id: string, body: MudarStatusPedidoRequest) =>
   adminRequest({ method: "PATCH", path: `/admin/pedidos/${segment(id)}/status`, body, schema: pedidoAdminSchema });
+export const changePedidosStatus = (body: MudarStatusLote<PedidoStatus>) =>
+  adminRequest({ method: "PATCH", path: "/admin/pedidos/status", body, schema: loteSchema });

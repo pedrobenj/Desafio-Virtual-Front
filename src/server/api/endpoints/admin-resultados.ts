@@ -1,4 +1,7 @@
 import "server-only";
+import type { EntregaStatus } from "@/enums/entrega-status.enum";
+import { loteSchema } from "@/lib/validations/contract/lote.schema";
+import type { MudarStatusLote } from "@/types/lote.interface";
 import { rankingSchema } from "@/lib/validations/contract/ranking.schema";
 import {
   entregaSchema,
@@ -36,5 +39,7 @@ export const listEntregas = (query: FiltroEntregas) =>
   adminRequest({ path: "/admin/entregas", query, schema: entregasSchema });
 export const changeEntregaStatus = (inscricaoId: string, body: MudarStatusEntregaRequest) =>
   adminRequest({ method: "PATCH", path: `/admin/entregas/${encodeURIComponent(inscricaoId)}/status`, body, schema: entregaSchema });
+export const changeEntregasStatus = (body: MudarStatusLote<EntregaStatus>) =>
+  adminRequest({ method: "PATCH", path: "/admin/entregas/status", body, schema: loteSchema });
 export const downloadExportacao = async (body: ExportacaoRequest) =>
   apiDownload({ method: "POST", path: "/admin/exportacoes", body, token: await getAdminToken() });

@@ -5,8 +5,11 @@ import {
   filtroClassificacaoSchema,
   filtroEntregasSchema,
   mudarStatusEntregaRequestSchema,
+  mudarStatusEntregasRequestSchema,
   publicarPremiacaoRequestSchema,
 } from "@/lib/validations/contract/resultado.schema";
+import type { EntregaStatus } from "@/enums/entrega-status.enum";
+import type { MudarStatusLote } from "@/types/lote.interface";
 import { parseInput, respondAsAdmin } from "@/server/action";
 import * as api from "@/server/api/endpoints/admin-resultados";
 import type { FiltroClassificacao } from "@/types/ranking.interface";
@@ -47,4 +50,8 @@ export async function fetchEntregasAction(filtro: FiltroEntregas) {
 
 export async function changeEntregaStatusAction(inscricaoId: string, input: MudarStatusEntregaRequest) {
   return respondAsAdmin(() => api.changeEntregaStatus(inscricaoId, parseInput(mudarStatusEntregaRequestSchema, input)));
+}
+
+export async function changeEntregasStatusAction(input: MudarStatusLote<EntregaStatus>) {
+  return respondAsAdmin(() => api.changeEntregasStatus(parseInput(mudarStatusEntregasRequestSchema, input)));
 }

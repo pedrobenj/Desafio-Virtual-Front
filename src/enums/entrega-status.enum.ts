@@ -6,3 +6,10 @@ export const ENTREGA_STATUS_LABEL: Record<EntregaStatus, string> = {
   enviada: "Enviada",
   entregue: "Entregue",
 };
+/** Para onde vão várias medalhas de uma vez. A retirada em mãos passa de separada para entregue. */
+export const ENTREGA_LOTE_NEXT: Record<EntregaStatus, EntregaStatus[]> = {
+  pendente: ["separada"],
+  separada: ["enviada", "entregue"],
+  enviada: ["entregue"],
+  entregue: [],
+};

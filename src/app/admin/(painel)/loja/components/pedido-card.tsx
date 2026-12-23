@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { changePedidoStatusAction } from "@/app/actions/admin-vendas.actions";
+import { SelectToggle } from "@/components/admin/select-toggle";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { PEDIDO_FLOW, PEDIDO_STATUS_LABEL, type PedidoStatus } from "@/enums/pedido-status.enum";
@@ -20,9 +21,11 @@ const NEXT_LABEL: Partial<Record<PedidoStatus, string>> = {
 
 interface PedidoCardProps {
   pedido: PedidoAdmin;
+  /** Presente enquanto a pessoa marca vários: a caixa entra no lugar do botão da etapa. */
+  selection?: { isSelected: boolean; disabled: boolean; onToggle: () => void };
 }
 
-export function PedidoCard({ pedido }: PedidoCardProps) {
+export function PedidoCard({ pedido, selection }: PedidoCardProps) {
   const [isConfirming, setIsConfirming] = useState(false);
   const { status } = pedido;
   const next = status === "cancelado" ? undefined : PEDIDO_FLOW[PEDIDO_FLOW.indexOf(status) + 1];
@@ -47,7 +50,8 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
       </div>
       <p className="flex-1">{pedido.itens.map((item) => `${item.quantidade} × ${item.nome}`).join(", ")}</p>
       <PedidoSteps status={status} />
-      {next && (
+      {selection && <SelectToggle name={`Pedido ${pedido.codigo}, de ${pedido.participanteNome}`} label={selection.isSelected ? "Marcado" : "Marcar"} {...selection} />}
+      {next && !selection && (
         <Button size="md" block onClick={() => setIsConfirming(true)}>
           {NEXT_LABEL[next]}
         </Button>

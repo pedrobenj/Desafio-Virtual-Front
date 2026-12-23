@@ -5,6 +5,7 @@ import { z } from "zod";
 import {
   filtroPedidosSchema,
   mudarStatusPedidoRequestSchema,
+  mudarStatusPedidosRequestSchema,
   salvarProdutoRequestSchema,
 } from "@/lib/validations/contract/loja.schema";
 import {
@@ -13,9 +14,11 @@ import {
   mudarStatusCompraRequestSchema,
   salvarComboRequestSchema,
 } from "@/lib/validations/contract/venda.schema";
+import type { PedidoStatus } from "@/enums/pedido-status.enum";
 import { parseInput, respondAsAdmin } from "@/server/action";
 import * as api from "@/server/api/endpoints/admin-vendas";
 import { COMBOS_TAG } from "@/server/api/endpoints/publico";
+import type { MudarStatusLote } from "@/types/lote.interface";
 import type { FiltroPedidos, MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
 import type {
   EditarMedalhaRequest,
@@ -84,4 +87,8 @@ export async function fetchPedidosAction(filtro: FiltroPedidos) {
 
 export async function changePedidoStatusAction(id: string, input: MudarStatusPedidoRequest) {
   return respondAsAdmin(() => api.changePedidoStatus(id, parseInput(mudarStatusPedidoRequestSchema, input)));
+}
+
+export async function changePedidosStatusAction(input: MudarStatusLote<PedidoStatus>) {
+  return respondAsAdmin(() => api.changePedidosStatus(parseInput(mudarStatusPedidosRequestSchema, input)));
 }

@@ -149,7 +149,14 @@ Regras de `/admin/pendencias`: vêm sempre os oito tipos, nesta ordem, mesmo com
 | `POST` | `/admin/desafios/:id/sorteios` | `admin` | Sorteia na API, com `crypto`. O anterior continua no histórico |
 | `GET` | `/admin/entregas` | `admin` | Filtros: `desafioId` (sem ele, todos os desafios), `regiao`, `uf`, `cidade`, `metaMetros`, `situacao`, `status`, `forma`, `cursor` |
 | `PATCH` | `/admin/entregas/:inscricaoId/status` | `admin` | Muda com `statusEsperado`. `422 META_NAO_CONCLUIDA` |
+| `PATCH` | `/admin/entregas/status` | `admin` | Várias de uma vez: `ids` (até 100), `status`, `statusEsperado`. Regras do lote abaixo |
 | `POST` | `/admin/exportacoes` | `admin` | Devolve o arquivo em `xlsx`, `csv` ou `pdf`, com fórmulas neutralizadas |
+
+Regras do lote, em `/admin/entregas/status` e `/admin/pedidos/status`:
+
+- Responde `{ "alterados": [ids], "recusados": [ids] }`. Um item recusado não impede os outros.
+- É recusado o que não existe, já saiu de `statusEsperado` ou não pode ir para `status`, pelas mesmas regras da mudança individual.
+- Cada item alterado grava a própria auditoria. O lote nunca confirma pagamento.
 
 Sem `metaMetros` e `modalidade`, ranking e premiação abrem na categoria com mais gente.
 
@@ -171,6 +178,7 @@ Sem `metaMetros` e `modalidade`, ranking e premiação abrem na categoria com ma
 | `PUT` | `/admin/produtos/:id` | `admin` | Edita. `422 SEM_ESTOQUE` ao ativar sem estoque |
 | `GET` | `/admin/pedidos` | `admin` | Filtros: `status`, `regiao`, `uf`, `cidade`, `produtoId`, `de`, `ate`, `semPagarDias`, `cursor`. Traz `resumo` |
 | `PATCH` | `/admin/pedidos/:id/status` | `admin` | Só para a etapa seguinte. Baixa o estoque ao virar `pago` |
+| `PATCH` | `/admin/pedidos/status` | `admin` | Vários de uma vez, para `separado`, `enviado` ou `entregue`. Mesmas regras do lote de entregas |
 
 Regras de `resumo` em `/admin/pedidos`:
 

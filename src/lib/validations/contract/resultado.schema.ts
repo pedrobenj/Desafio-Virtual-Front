@@ -13,6 +13,7 @@ import {
   metrosPositivosSchema,
   metrosSchema,
 } from "./common.schema";
+import { idsLoteSchema } from "./lote.schema";
 
 export const filtroClassificacaoSchema = z.strictObject({
   metaMetros: z.coerce.number().int().positive().optional(),
@@ -98,6 +99,11 @@ export const filtroEntregasSchema = z.strictObject({
   status: z.enum(ENTREGA_STATUS).optional(),
   forma: z.enum(FORMA_ENTREGA).optional(),
   cursor: z.string().optional(),
+});
+export const mudarStatusEntregasRequestSchema = z.strictObject({
+  ids: idsLoteSchema,
+  status: z.enum(ENTREGA_STATUS),
+  statusEsperado: z.enum(ENTREGA_STATUS),
 });
 export const mudarStatusEntregaRequestSchema = z.strictObject({
   status: z.enum(ENTREGA_STATUS),
