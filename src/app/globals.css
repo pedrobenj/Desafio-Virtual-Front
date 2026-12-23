@@ -1,0 +1,136 @@
+@import "tailwindcss";
+
+/*
+ * Tokens. Marca e status são fixos; superfícies e textos mudam por área:
+ * claro no admin, escuro (data-theme="night") no site e no painel do participante.
+ */
+:root {
+  --surface: #ffffff;
+  --surface-muted: #eceaf7;
+  --background: #f5f4fb;
+  --ink: #171433;
+  --muted: #5d5979;
+  --line: #b9b4d6;
+  --track: #dedaf0;
+  --danger: #a8281e;
+  --edge: #dad6ec;
+  color-scheme: light;
+}
+
+/* O Next guarda a rota anterior escondida (display: none); ela não pode definir o tema. */
+:root:has([data-theme="night"]:not([style*="display: none"])) {
+  --surface: #231f4b;
+  --surface-muted: #332e66;
+  --background: #171433;
+  --ink: #ffffff;
+  --muted: #bdb8e0;
+  --line: #6a63a8;
+  --track: #3d3778;
+  --danger: #ffb199;
+  --edge: transparent;
+  color-scheme: dark;
+}
+
+@theme inline {
+  --color-surface: var(--surface);
+  --color-surface-muted: var(--surface-muted);
+  --color-background: var(--background);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-track: var(--track);
+  --color-danger: var(--danger);
+  --color-edge: var(--edge);
+  --font-sans: var(--font-barlow), Arial, sans-serif;
+  --font-display: var(--font-barlow-condensed), "Arial Narrow", sans-serif;
+}
+
+@theme {
+  --color-brand: #2a2170;
+  --color-brand-dark: #171433;
+  --color-brand-soft: #4b4299;
+  --color-night-deep: #120e30;
+  --color-lilac: #d5d0f2;
+  --color-cta: #ff6a1f;
+  --color-cta-soft: #ff8a3d;
+  --color-cta-deep: #b53c00;
+  --color-highlight: #ffc02e;
+  --color-sky: #2fb8ff;
+  --color-chart: #2b7fd0;
+  --color-success: #11834a;
+  --color-success-soft: #cdefd9;
+  --color-success-ink: #11643a;
+  --color-warning-soft: #ffe6b0;
+  --color-warning-ink: #714500;
+  --color-info-soft: #cfe3f8;
+  --color-info-ink: #17456f;
+  --color-courtesy-soft: #e7dbff;
+  --color-courtesy-ink: #5326a8;
+  --color-danger-soft: #f6d5d1;
+  --color-danger-ink: #8e1f17;
+  --color-neutral-soft: #dde1ea;
+  --color-neutral-ink: #3c4560;
+  --color-silver: #d9dce8;
+  --color-bronze: #f0935a;
+  --radius-control: 1rem;
+  --radius-card: 1.375rem;
+
+  --animate-shimmer: shimmer 1.4s linear infinite;
+  --animate-sway: sway 4.5s ease-in-out infinite;
+  --animate-pulse-ring: pulse-ring 1.8s ease-out infinite;
+
+  @keyframes shimmer {
+    from { transform: translateX(-100%); }
+    to { transform: translateX(100%); }
+  }
+  @keyframes sway {
+    0%, 100% { transform: rotate(-5deg); }
+    50% { transform: rotate(5deg); }
+  }
+  @keyframes pulse-ring {
+    from { transform: scale(1); opacity: 0.55; }
+    to { transform: scale(2); opacity: 0; }
+  }
+}
+
+@layer base {
+  html {
+    -webkit-tap-highlight-color: transparent;
+    scroll-behavior: smooth;
+  }
+  body {
+    @apply bg-background text-ink font-sans antialiased;
+    overflow-wrap: break-word;
+  }
+  button:not(:disabled),
+  [role="button"],
+  select,
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-sky);
+    outline-offset: 2px;
+  }
+}
+
+@utility display {
+  font-family: var(--font-display);
+  font-style: italic;
+  font-weight: 800;
+  line-height: 1.05;
+}
+
+@utility no-scrollbar {
+  scrollbar-width: none;
+  &::-webkit-scrollbar { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
