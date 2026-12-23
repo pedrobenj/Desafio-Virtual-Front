@@ -1,5 +1,7 @@
+import { LockKeyhole } from "lucide-react";
 import Link from "next/link";
 import { Suspense } from "react";
+import { Button } from "@/components/ui/button";
 import { Skeleton } from "@/components/ui/skeleton";
 import { PublicHeaderLinks } from "./public-header-links";
 import { SiteLogo } from "./site-logo";
@@ -14,9 +16,16 @@ export function PublicHeader() {
             <SiteLogo />
           </Suspense>
         </Link>
-        <Suspense>
-          <PublicHeaderLinks />
-        </Suspense>
+        <div className="flex items-center gap-3">
+          <Suspense>
+            <PublicHeaderLinks />
+          </Suspense>
+          <Button asChild variant="outline" size="sm">
+            <Link href="/admin" prefetch={false} rel="nofollow">
+              <LockKeyhole aria-hidden="true" /> Organizador
+            </Link>
+          </Button>
+        </div>
       </div>
     </header>
   );

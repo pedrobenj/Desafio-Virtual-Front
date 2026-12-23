@@ -1,4 +1,5 @@
 import { Suspense } from "react";
+import { PublicFooter } from "@/components/layout/public-footer";
 import { PublicHeader } from "@/components/layout/public-header";
 import { PublicNav } from "@/components/layout/public-nav";
 
@@ -9,9 +10,12 @@ export default function PublicLayout({ children }: LayoutProps<"/">) {
         Pular para o conteúdo
       </a>
       <PublicHeader />
-      <main id="conteudo" className="pb-32 md:pb-16">
+      <main id="conteudo" className="pb-8">
         {children}
       </main>
+      <Suspense>
+        <PublicFooter />
+      </Suspense>
       <Suspense>
         <PublicNav />
       </Suspense>

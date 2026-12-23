@@ -2,6 +2,7 @@
 
 import Link from "next/link";
 import { usePathname } from "next/navigation";
+import { Button } from "@/components/ui/button";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { cn } from "@/lib/utils/cn";
 import { ADMIN_GROUPS, isAreaActive } from "./admin-areas";
@@ -32,6 +33,9 @@ export function AdminMenu({ open, onOpenChange }: AdminMenuProps) {
           </Link>
         ))}
       </nav>
+      <Button asChild block variant="outline" size="md">
+        <Link href="/">Ver o site</Link>
+      </Button>
       <LogoutButton />
     </ResponsiveDialog>
   );

@@ -26,3 +26,9 @@ export const countdownVariants = {
     visible: { opacity: 0, scale: 1.7, transition: { duration: 0.9, ease: EASE_OUT } },
   },
 } satisfies Record<string, Variants>;
+
+/** Medalha pendurada: balanço leve e contínuo, girando no topo da fita. */
+export const swingVariants: Variants = {
+  still: { rotate: 0 },
+  swing: { rotate: [0, 4, 0, -4, 0], transition: { duration: 6, ease: "easeInOut", repeat: Infinity } },
+};

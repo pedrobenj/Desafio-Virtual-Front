@@ -5,9 +5,34 @@ test("painel exige login e recusa senha errada", async ({ page }) => {
   await page.goto("/admin/inscricoes");
   await expect(page).toHaveURL(/\/admin\/login/);
   await page.getByLabel("E-mail").fill("admin@exemplo.com");
-  await page.getByLabel("Senha").fill("errada");
+  await page.getByLabel("Senha", { exact: true }).fill("errada");
   await page.getByRole("button", { name: "Entrar", exact: true }).click();
   await expect(page.getByText("E-mail ou senha não conferem.")).toBeVisible();
+});
+
+test("mostra a senha e preenche o acesso de exemplo", async ({ page }) => {
+  await page.goto("/admin/login");
+  await page.getByRole("button", { name: "Preencher" }).click();
+  const senha = page.getByLabel("Senha", { exact: true });
+  await expect(senha).toHaveAttribute("type", "password");
+  await page.getByRole("button", { name: "Mostrar senha" }).click();
+  await expect(senha).toHaveAttribute("type", "text");
+  await expect(senha).toHaveValue("desafio123");
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await page.waitForURL(/\/admin$/);
+});
+
+test("organizador entra pelo site e volta", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Área do organizador" }).click();
+  await page.waitForURL(/\/admin\/login$/);
+  await page.getByRole("textbox", { name: "E-mail" }).fill("admin@exemplo.com");
+  await page.getByLabel("Senha", { exact: true }).fill("desafio123");
+  await page.getByRole("button", { name: "Entrar", exact: true }).click();
+  await page.waitForURL(/\/admin$/);
+  await page.getByRole("button", { name: "Mais", exact: true }).click();
+  await page.getByRole("dialog").getByRole("link", { name: "Ver o site" }).click();
+  await expect(page.getByRole("link", { name: "Área do organizador" })).toBeVisible();
 });
 
 const status = (page: Page) => page.getByRole("button", { name: /^Status da inscrição/ }).first();

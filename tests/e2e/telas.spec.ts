@@ -30,6 +30,7 @@ test("telas públicas cabem na largura e não dão erro", async ({ page }) => {
 
 test("telas do admin cabem na largura e não dão erro", async ({ page }) => {
   const errors = collectErrors(page);
+  await expectHealthy(page, "/admin/login", "Entrar no painel");
   await login(page);
   await expectHealthy(page, "/admin", "Km por dia");
   await expectHealthy(page, "/admin/inscricoes", /\(85\) 95550-/);

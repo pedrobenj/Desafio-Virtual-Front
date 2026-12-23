@@ -20,7 +20,7 @@ Os dados do mock ficam na memória: voltam ao início quando o servidor reinicia
 
 | Acesso de demonstração | Dados |
 |---|---|
-| Admin, `/admin` | `admin@exemplo.com` e `desafio123` |
+| Admin, `/admin` ou "Área do organizador" no fim do site | `admin@exemplo.com` e `desafio123` |
 | Participante, `/consulta` | `(85) 95550-0142`, código `123456` |
 
 ## Conferir

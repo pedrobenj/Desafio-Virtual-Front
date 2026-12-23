@@ -46,6 +46,9 @@ export function AdminSidebar({ admin, logo }: AdminSidebarProps) {
           {admin.nome}
           <span className="block text-[#bdb8e0]">{PAPEL_LABEL[admin.papel]}</span>
         </p>
+        <Link href="/" className="flex min-h-11 items-center rounded-xl px-1 font-semibold hover:underline">
+          Ver o site
+        </Link>
         <LogoutButton className="border-[#6a63a8] bg-transparent text-white" />
       </div>
     </aside>
