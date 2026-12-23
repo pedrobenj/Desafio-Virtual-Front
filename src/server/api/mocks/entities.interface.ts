@@ -100,6 +100,9 @@ export interface MockCompraCombo {
   data: string;
   formaPagamento: FormaPagamento;
   status: CompraComboStatus;
+  /** Meta, modalidade e entrega por desafio. Compra antiga pode não ter. */
+  escolhas: Record<string, Pick<MockInscricao, "metaMetros" | "modalidade" | "formaEntrega">>;
+  cobranca: Cobranca | null;
 }
 
 export interface MockProduto {

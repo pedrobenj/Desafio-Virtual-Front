@@ -4,11 +4,13 @@ import { connection } from "next/server";
 import { enderecoCepSchema, municipiosSchema } from "@/lib/validations/contract/endereco.schema";
 import { desafioDetalheSchema, desafiosSchema } from "@/lib/validations/contract/desafio.schema";
 import { inscricaoPublicaSchema } from "@/lib/validations/contract/inscricao.schema";
+import { combosPublicosSchema, compraComboPublicaSchema } from "@/lib/validations/contract/combo-publico.schema";
 import { pedidoPublicoSchema, vitrineSchema } from "@/lib/validations/contract/loja.schema";
 import { organizadorSchema } from "@/lib/validations/contract/organizador.schema";
 import { patrocinadoresSchema } from "@/lib/validations/contract/patrocinador.schema";
 import { rankingSchema } from "@/lib/validations/contract/ranking.schema";
 import type { DesafioDetalhe } from "@/types/desafio.interface";
+import type { ComprarComboRequest } from "@/types/combo-publico.interface";
 import type { CriarInscricaoRequest } from "@/types/inscricao.interface";
 import type { CriarPedidoRequest } from "@/types/loja.interface";
 import type { FiltroClassificacao } from "@/types/ranking.interface";
@@ -17,6 +19,7 @@ import { ApiError } from "../api-error";
 
 export const DESAFIOS_TAG = "desafios";
 export const ORGANIZADOR_TAG = "organizador";
+export const COMBOS_TAG = "combos";
 export const PATROCINADORES_TAG = "patrocinadores";
 
 const segment = encodeURIComponent;
@@ -33,6 +36,14 @@ async function cachedPatrocinadores() {
   cacheTag(PATROCINADORES_TAG);
   cacheLife("hours");
   return apiRequest({ path: "/patrocinadores", schema: patrocinadoresSchema, shared: true });
+}
+
+/** Depende também dos desafios: um deles fechado tira o combo de venda. */
+async function cachedCombos() {
+  "use cache";
+  cacheTag(COMBOS_TAG, DESAFIOS_TAG);
+  cacheLife("minutes");
+  return apiRequest({ path: "/combos", schema: combosPublicosSchema, shared: true });
 }
 
 async function cachedDesafios() {
@@ -68,6 +79,10 @@ export async function listPatrocinadores() {
   await connection();
   return cachedPatrocinadores();
 }
+export async function listCombos() {
+  await connection();
+  return cachedCombos();
+}
 export async function listDesafios() {
   await connection();
   return cachedDesafios();
@@ -92,6 +107,12 @@ export const createInscricao = (body: CriarInscricaoRequest, idempotencyKey: str
 export const getInscricaoPublica = (codigo: string) =>
   apiRequest({ path: `/inscricoes/${segment(codigo)}`, schema: inscricaoPublicaSchema });
 
+export const buyCombo = (id: string, body: ComprarComboRequest, idempotencyKey: string) =>
+  apiRequest({ method: "POST", path: `/combos/${segment(id)}/compras`, body, idempotencyKey, schema: compraComboPublicaSchema });
+
+export const getCompraComboPublica = (codigo: string) =>
+  apiRequest({ path: `/compras-combos/${segment(codigo)}`, schema: compraComboPublicaSchema });
+
 export const listVitrine = () => apiRequest({ path: "/loja/produtos", schema: vitrineSchema });
 
 export const createPedido = (body: CriarPedidoRequest, idempotencyKey: string) =>
@@ -105,3 +126,5 @@ export const simulateInscricaoPayment = (codigo: string) =>
   apiRequest({ method: "POST", path: `/simulacao/inscricoes/${segment(codigo)}/pagamento`, schema: inscricaoPublicaSchema });
 export const simulatePedidoPayment = (codigo: string) =>
   apiRequest({ method: "POST", path: `/simulacao/pedidos/${segment(codigo)}/pagamento`, schema: pedidoPublicoSchema });
+export const simulateCompraComboPayment = (codigo: string) =>
+  apiRequest({ method: "POST", path: `/simulacao/compras-combos/${segment(codigo)}/pagamento`, schema: compraComboPublicaSchema });

@@ -3,7 +3,8 @@ import { expect, test } from "@playwright/test";
 // Busca por papel, não por rótulo: o Next guarda a tela anterior escondida e o rótulo se repete.
 test("inscrição, pagamento, km e medalha", async ({ page }) => {
   await page.goto("/");
-  await page.getByRole("link", { name: /Desafio Cidade Noturna/ }).click();
+  // O combo também leva ao desafio; aqui vale o cartão da lista.
+  await page.locator("#desafios").getByRole("link", { name: /Desafio Cidade Noturna/ }).click();
   await page.waitForURL("**/desafios/cidade-noturna");
   await page.getByRole("link", { name: "Quero me inscrever" }).click();
 
@@ -76,4 +77,35 @@ test("pedido na loja", async ({ page }) => {
   await dialog.getByRole("button", { name: "Ir para o pagamento" }).click();
   await dialog.getByRole("button", { name: /Simular pagamento/ }).click();
   await expect(dialog.getByText(/Pedido .*pago/)).toBeVisible();
+});
+
+test("compra o combo e entra em todos os desafios", async ({ page }) => {
+  await page.goto("/");
+  await page.getByRole("link", { name: "Quero este combo: Dupla de estreia" }).click();
+  await page.waitForURL("**/combos/com_1/inscricao");
+  await page.getByRole("group", { name: "Desafio Cores de Janeiro" }).getByRole("combobox", { name: "Meta" }).selectOption({ label: "25 km" });
+  await page.getByRole("button", { name: "Continuar" }).click();
+
+  await page.getByRole("textbox", { name: "Nome completo" }).fill("Teste Exemplo");
+  await page.getByRole("textbox", { name: "WhatsApp" }).fill("85955507703");
+  await page.getByRole("textbox", { name: "CEP" }).fill("61700000");
+  await expect(page.getByRole("combobox", { name: "Cidade" })).not.toHaveValue("");
+  await page.getByRole("textbox", { name: "Rua" }).fill("Rua Exemplo");
+  await page.getByRole("textbox", { name: "Número" }).fill("10");
+  await page.getByRole("textbox", { name: "Bairro" }).fill("Centro");
+  await page.getByRole("button", { name: "Continuar" }).click();
+
+  await page.getByRole("button", { name: "Ir para o pagamento" }).click();
+  await expect(page.getByText("Aceite o regulamento para continuar.")).toBeVisible();
+  await page.getByRole("checkbox", { name: /aceito o regulamento/ }).check();
+  await page.getByRole("button", { name: "Ir para o pagamento" }).click();
+  await page.waitForURL(/\/combos\/compras\/CB-/);
+  await page.getByRole("button", { name: /Simular pagamento/ }).click();
+  await expect(page.getByRole("heading", { name: "Você está em todos!" })).toBeInViewport();
+
+  await page.getByRole("link", { name: "Ver meu painel" }).click();
+  await page.getByRole("textbox", { name: "WhatsApp" }).fill("85955507703");
+  await page.getByRole("button", { name: "Ver meu progresso" }).click();
+  await expect(page.getByRole("link", { name: /Cores de Janeiro/ })).toBeVisible();
+  await expect(page.getByRole("link", { name: /Trilha Verde/ })).toBeVisible();
 });

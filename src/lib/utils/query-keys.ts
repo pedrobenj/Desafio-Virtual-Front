@@ -6,6 +6,7 @@ import type { FiltroEntregas } from "@/types/resultado.interface";
 export const queryKeys = {
   painel: (codigo: string) => ["painel", codigo] as const,
   situacaoInscricao: (codigo: string) => ["situacao-inscricao", codigo] as const,
+  situacaoCompraCombo: (codigo: string) => ["situacao-compra-combo", codigo] as const,
   situacaoPedido: (codigo: string) => ["situacao-pedido", codigo] as const,
   municipios: (uf: string) => ["municipios", uf] as const,
   rankingPublico: (slug: string, filtro: FiltroClassificacao) =>

@@ -280,6 +280,8 @@ export function createSeed(): MockStore {
     data,
     formaPagamento: index % 2 ? ("pix" as const) : ("cartao" as const),
     status,
+    escolhas: {},
+    cobranca: null,
   }));
   for (const compra of comprasCombo.filter((item) => item.status === "pago")) {
     for (const desafioId of compra.desafioIds) {

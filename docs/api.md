@@ -50,12 +50,16 @@ Vale para o backend, o front e o mock. **Mudou aqui, muda nos três no mesmo PR.
 | `GET` | `/municipios` | `publico` | Lista por `uf`, para correção manual |
 | `POST` | `/inscricoes` | `publico` | Cria a inscrição e a cobrança. `409` se o WhatsApp já está no desafio |
 | `GET` | `/inscricoes/:codigo` | `publico` | Situação do pagamento, sem telefone nem endereço |
+| `GET` | `/combos` | `publico` | Combos à venda: ativos e com todos os desafios publicados e abertos |
+| `POST` | `/combos/:id/compras` | `publico` | Cria a compra e a cobrança. `itens` traz meta, modalidade e entrega de cada desafio. `409` se o WhatsApp já está em um deles; `422 COMBO_INCOMPLETO` ou `COMBO_INDISPONIVEL` |
+| `GET` | `/compras-combos/:codigo` | `publico` | Situação da compra, sem telefone nem endereço |
 | `GET` | `/loja/produtos` | `publico` | Produtos ativos e medalhas em venda avulsa |
 | `POST` | `/loja/pedidos` | `publico` | Cria o pedido e a cobrança. `422 ESTOQUE_INSUFICIENTE` |
 | `GET` | `/loja/pedidos/:codigo` | `publico` | Situação do pedido |
 
 - `codigo` é aleatório: aparece em URL e não pode ser adivinhado por sequência.
 - Inscrição com WhatsApp já cadastrado não altera o cadastro existente.
+- Compra de combo que espera pagamento guarda uma vaga em cada desafio. Paga, cria todas as inscrições com as opções escolhidas.
 - Em `cobranca`, Pix traz `pix.copiaECola` e `pix.expiraEm`; cartão traz `urlCheckout`, do ambiente do provedor.
 - O pagamento só muda pelo webhook, que não passa pelo front.
 

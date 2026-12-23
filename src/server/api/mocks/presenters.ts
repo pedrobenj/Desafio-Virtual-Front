@@ -24,9 +24,20 @@ import { store } from "./store";
 const seatsTaken = (desafioId: string) =>
   store().inscricoes.filter((item) => item.desafioId === desafioId && holdsSeat(item)).length;
 
+/** Compra de combo que espera pagamento guarda a vaga: pago, o combo entra em todos os desafios. */
+function seatsHeldByCombo(desafioId: string) {
+  const db = store();
+  return db.comprasCombo.filter(
+    (compra) =>
+      compra.status === "aguardando_pagamento" &&
+      compra.desafioIds.includes(desafioId) &&
+      !db.inscricoes.some((item) => item.participanteId === compra.participanteId && item.desafioId === desafioId && holdsSeat(item)),
+  ).length;
+}
+
 export function toDesafioResumo(desafio: MockDesafio): DesafioResumo {
   const vagasRestantes =
-    desafio.vagasTotais === null ? null : Math.max(0, desafio.vagasTotais - seatsTaken(desafio.id));
+    desafio.vagasTotais === null ? null : Math.max(0, desafio.vagasTotais - seatsTaken(desafio.id) - seatsHeldByCombo(desafio.id));
   return {
     id: desafio.id,
     slug: desafio.slug,

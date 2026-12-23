@@ -1,23 +1,28 @@
 "use server";
 
 import { updateTag } from "next/cache";
+import { comprarComboRequestSchema } from "@/lib/validations/contract/combo-publico.schema";
 import { cepSchema, ufSchema } from "@/lib/validations/contract/common.schema";
 import { criarInscricaoRequestSchema } from "@/lib/validations/contract/inscricao.schema";
 import { criarPedidoRequestSchema } from "@/lib/validations/contract/loja.schema";
 import { filtroClassificacaoSchema } from "@/lib/validations/contract/resultado.schema";
 import { parseInput, respond } from "@/server/action";
 import {
+  buyCombo,
   createInscricao,
   createPedido,
   DESAFIOS_TAG,
+  getCompraComboPublica,
   getEnderecoPorCep,
   getInscricaoPublica,
   getPedidoPublico,
   getRankingPublico,
   listMunicipios,
+  simulateCompraComboPayment,
   simulateInscricaoPayment,
   simulatePedidoPayment,
 } from "@/server/api/endpoints/publico";
+import type { ComprarComboRequest } from "@/types/combo-publico.interface";
 import type { CriarInscricaoRequest } from "@/types/inscricao.interface";
 import type { CriarPedidoRequest } from "@/types/loja.interface";
 import type { FiltroClassificacao } from "@/types/ranking.interface";
@@ -46,6 +51,19 @@ export async function fetchRankingPublicoAction(slug: string, filtro: FiltroClas
   return respond(() => getRankingPublico(slug, parseInput(filtroClassificacaoSchema, filtro)));
 }
 
+export async function buyComboAction(id: string, input: ComprarComboRequest, idempotencyKey: string) {
+  return respond(async () => {
+    const compra = await buyCombo(id, parseInput(comprarComboRequestSchema, input), idempotencyKey);
+    // A compra guarda vaga em cada desafio.
+    updateTag(DESAFIOS_TAG);
+    return compra;
+  });
+}
+
+export async function fetchSituacaoCompraComboAction(codigo: string) {
+  return respond(() => getCompraComboPublica(codigo));
+}
+
 export async function createPedidoAction(input: CriarPedidoRequest, idempotencyKey: string) {
   return respond(() => createPedido(parseInput(criarPedidoRequestSchema, input), idempotencyKey));
 }
@@ -61,4 +79,8 @@ export async function simulateInscricaoPaymentAction(codigo: string) {
 
 export async function simulatePedidoPaymentAction(codigo: string) {
   return respond(() => simulatePedidoPayment(codigo));
+}
+
+export async function simulateCompraComboPaymentAction(codigo: string) {
+  return respond(() => simulateCompraComboPayment(codigo));
 }

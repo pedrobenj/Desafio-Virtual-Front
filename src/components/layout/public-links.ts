@@ -11,7 +11,7 @@ interface PublicLink {
 }
 
 export const PUBLIC_LINKS: PublicLink[] = [
-  { href: "/", label: "Desafios", icon: Flag, match: ["/desafios", "/inscricao"] },
+  { href: "/", label: "Desafios", icon: Flag, match: ["/desafios", "/inscricao", "/combos"] },
   { href: "/painel", label: "Meu desafio", icon: RunnerIcon, match: ["/painel", "/consulta"] },
   { href: "/loja", label: "Loja", icon: ShoppingBag, match: ["/loja"] },
 ];

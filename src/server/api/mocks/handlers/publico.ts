@@ -4,7 +4,7 @@ import {
 } from "@/lib/validations/contract/inscricao.schema";
 import { criarPedidoRequestSchema } from "@/lib/validations/contract/loja.schema";
 import { filtroClassificacaoSchema } from "@/lib/validations/contract/resultado.schema";
-import type { Cobranca } from "@/types/inscricao.interface";
+import type { Cobranca, CriarInscricaoRequest } from "@/types/inscricao.interface";
 import { mockInstant, MOCK_TODAY } from "../clock";
 import type { MockInscricao, MockPedido } from "../entities.interface";
 import { all, conflict, MockHttpError, notFound, paginate, parseQuery, route, ruleError } from "../http";
@@ -31,10 +31,29 @@ function pedidoByCode(codigo: string): MockPedido {
   return pedido;
 }
 
-function charge(forma: Cobranca["forma"], codigo: string): Cobranca {
+export function charge(forma: Cobranca["forma"], codigo: string): Cobranca {
   return forma === "pix"
     ? { forma, pix: { copiaECola: `PIX-DE-EXEMPLO-${codigo}-NAO-PAGUE`, expiraEm: mockInstant(30) }, urlCheckout: null }
     : { forma, pix: null, urlCheckout: null };
+}
+
+/** Sem código de confirmação, o cadastro que já existe não é alterado. */
+export function findOrCreateParticipante({ participante, endereco }: Pick<CriarInscricaoRequest, "participante" | "endereco">) {
+  const municipio = findMunicipio(endereco.codigoIbge);
+  if (!municipio) throw ruleError("MUNICIPIO_INVALIDO", "Escolha a cidade na lista.");
+  const db = store();
+  const existing = db.participantes.find((item) => item.whatsapp === participante.whatsapp);
+  if (existing) return existing;
+  const created = {
+    id: nextId("par"),
+    nome: participante.nome,
+    whatsapp: participante.whatsapp,
+    cep: endereco.cep,
+    cidade: cityLabel(municipio),
+    codigoIbge: municipio.codigoIbge,
+  };
+  db.participantes.push(created);
+  return created;
 }
 
 const toPedidoPublico = (pedido: MockPedido) => ({
@@ -157,26 +176,9 @@ export const publicoRoutes = [
       ) {
         throw ruleError("OPCAO_INDISPONIVEL", "Esta opção não está disponível neste desafio.");
       }
-      const municipio = findMunicipio(body.endereco.codigoIbge);
-      if (!municipio) throw ruleError("MUNICIPIO_INVALIDO", "Escolha a cidade na lista.");
-
-      let participante = db.participantes.find((item) => item.whatsapp === body.participante.whatsapp);
-      if (participante) {
-        const id = participante.id;
-        if (db.inscricoes.some((item) => item.participanteId === id && item.desafioId === desafio.id && holdsSeat(item))) {
-          throw conflict("Este WhatsApp já tem inscrição neste desafio. Consulte seu progresso.");
-        }
-        // Sem código de confirmação, o cadastro que já existe não é alterado.
-      } else {
-        participante = {
-          id: nextId("par"),
-          nome: body.participante.nome,
-          whatsapp: body.participante.whatsapp,
-          cep: body.endereco.cep,
-          cidade: cityLabel(municipio),
-          codigoIbge: municipio.codigoIbge,
-        };
-        db.participantes.push(participante);
+      const participante = findOrCreateParticipante(body);
+      if (db.inscricoes.some((item) => item.participanteId === participante.id && item.desafioId === desafio.id && holdsSeat(item))) {
+        throw conflict("Este WhatsApp já tem inscrição neste desafio. Consulte seu progresso.");
       }
       const codigo = publicCode("CV");
       const inscricao: MockInscricao = {

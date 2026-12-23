@@ -22,7 +22,7 @@ Plataforma de desafios virtuais de corrida, caminhada e bicicleta. A pessoa esco
 **Referências**
 - Protótipo: https://claude.ai/artifact/Ge28954ojHkzANUE9ZKrJG (é a referência visual; dados fictícios)
 - `referencias/`: vídeos do sistema atual. **Contêm dados pessoais reais.** Nunca copie nomes, telefones ou endereços para código, seeds, testes, prints ou documentos, e nunca versione a pasta.
-- As telas que não aparecem nos vídeos são proposta e precisam ser conferidas com o cliente: inscrição pública, participantes, conferência, ranking, premiação, sorteio, medalhas, combos, compras de combos, faturamento, loja, notificações, Strava e configurar desafio.
+- As telas que não aparecem nos vídeos são proposta e precisam ser conferidas com o cliente: inscrição pública, participantes, conferência, ranking, premiação, sorteio, medalhas, combos (admin e página pública), compras de combos, faturamento, loja, notificações, Strava e configurar desafio.
 
 ## 2. Regras de ouro
 
@@ -162,13 +162,16 @@ Transição sempre com `UPDATE … WHERE status = <esperado> RETURNING`, com his
 
 | Rota | Tela |
 |---|---|
-| `/` | Desafios abertos, como funciona, consulta, patrocinadores |
+| `/` | Desafios abertos, combos, como funciona, consulta, patrocinadores |
 | `/desafios/[slug]` | Detalhe, metas, medalha, preço |
 | `/desafios/[slug]/inscricao` | 3 passos: meta e modalidade; dados e CEP; Pix ou cartão |
 | `/inscricao/[codigo]` | Situação do pagamento |
 | `/consulta` | Entrada pelo WhatsApp |
 | `/painel`, `/painel/[codigo]` | Progresso, marcos, posição, dias, média, grupo, histórico, registrar km, compartilhar, coleção de medalhas |
 | `/desafios/[slug]/ranking` | Ranking público, se ativado no desafio |
+| `/combos` | Combos à venda |
+| `/combos/[id]/inscricao` | 3 passos: meta de cada desafio; dados e CEP; Pix ou cartão |
+| `/combos/compras/[codigo]` | Situação do pagamento do combo |
 | `/loja` | Produtos e pedido |
 
 **Admin** (`/admin`, sempre `noindex`)

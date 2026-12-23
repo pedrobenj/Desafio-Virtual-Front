@@ -1,5 +1,6 @@
 "use server";
 
+import { updateTag } from "next/cache";
 import { z } from "zod";
 import { COMPRA_COMBO_STATUS, type CompraComboStatus } from "@/enums/compra-combo-status.enum";
 import { PEDIDO_STATUS, type PedidoStatus } from "@/enums/pedido-status.enum";
@@ -14,6 +15,7 @@ import {
 } from "@/lib/validations/contract/venda.schema";
 import { parseInput, respondAsAdmin } from "@/server/action";
 import * as api from "@/server/api/endpoints/admin-vendas";
+import { COMBOS_TAG } from "@/server/api/endpoints/publico";
 import type { MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
 import type {
   EditarMedalhaRequest,
@@ -34,14 +36,20 @@ export async function fetchCombosAction() {
 }
 
 export async function saveComboAction(id: string | null, input: SalvarComboRequest) {
-  return respondAsAdmin(() => {
+  return respondAsAdmin(async () => {
     const body = parseInput(salvarComboRequestSchema, input);
-    return id ? api.updateCombo(id, body) : api.createCombo(body);
+    const combo = id ? await api.updateCombo(id, body) : await api.createCombo(body);
+    updateTag(COMBOS_TAG);
+    return combo;
   });
 }
 
 export async function deleteComboAction(id: string) {
-  return respondAsAdmin(() => api.deleteCombo(id));
+  return respondAsAdmin(async () => {
+    await api.deleteCombo(id);
+    updateTag(COMBOS_TAG);
+    return null;
+  });
 }
 
 export async function fetchComprasComboAction(status: CompraComboStatus | null) {

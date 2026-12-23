@@ -64,6 +64,8 @@ describe("respostas de leitura seguem o schema", () => {
     desafios: publico.listDesafios,
     desafio: () => publico.getDesafio("cidade-noturna"),
     "ranking público": () => publico.getRankingPublico("cidade-noturna", {}),
+    "combos públicos": publico.listCombos,
+    "compra de combo pública": () => publico.getCompraComboPublica(store().comprasCombo[0]!.codigo),
     vitrine: publico.listVitrine,
     painel: painel.getPainel,
     "painel da inscrição": () => painel.getPainelDetalhe(demoPerson().inscricao.codigo),

@@ -26,7 +26,7 @@ const toMedalha = (desafio: MockDesafio) => ({
 const separatePrice = (desafioIds: string[]) =>
   desafioIds.reduce((sum, id) => sum + desafioById(id).precoCentavos, 0);
 
-function toCombo(combo: MockCombo) {
+export function toCombo(combo: MockCombo) {
   const precoSeparadoCentavos = separatePrice(combo.desafioIds);
   return {
     id: combo.id,
@@ -53,13 +53,16 @@ function assertProductStock({ ativo, estoque }: { ativo: boolean; estoque: numbe
   if (ativo && estoque === 0) throw ruleError("SEM_ESTOQUE", "Informe o estoque antes de vender.");
 }
 
-const toCompra = ({ participanteId, desafioIds, comboId: _combo, ...compra }: MockCompraCombo) => {
+const toCompra = ({ participanteId, desafioIds, comboId: _combo, escolhas: _escolhas, cobranca: _cobranca, ...compra }: MockCompraCombo) => {
   const { nome, whatsapp } = participanteById(participanteId);
   return { ...compra, participante: { nome, whatsapp }, quantidadeDesafios: desafioIds.length };
 };
 
+export const comboChoice = (compra: MockCompraCombo, desafioId: string): MockCompraCombo["escolhas"][string] =>
+  compra.escolhas[desafioId] ?? { metaMetros: 100_000, modalidade: "corrida_caminhada", formaEntrega: "correios" };
+
 /** Combo pago cria todas as inscrições; ao deixar de ser pago, só as dele são canceladas. */
-function applyComboStatus(compra: MockCompraCombo) {
+export function applyComboStatus(compra: MockCompraCombo) {
   const db = store();
   const own = db.inscricoes.filter((item) => item.compraComboId === compra.id);
   if (compra.status !== "pago") {
@@ -85,13 +88,11 @@ function applyComboStatus(compra: MockCompraCombo) {
       codigo: publicCode("CV"),
       participanteId: compra.participanteId,
       desafioId,
-      metaMetros: 100_000,
-      modalidade: "corrida_caminhada",
+      ...comboChoice(compra, desafioId),
       status: "pago",
       data: compra.data,
       valorCentavos: 0,
       formaPagamento: compra.formaPagamento,
-      formaEntrega: "correios",
       entregaStatus: "pendente",
       compraComboId: compra.id,
       cobranca: null,

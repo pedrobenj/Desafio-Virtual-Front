@@ -1,6 +1,7 @@
 import { Suspense } from "react";
 import { SkeletonList } from "@/components/ui/skeleton-list";
 import { SectionTitle } from "@/components/ui/section-title";
+import { CombosSection } from "./components/combos-section";
 import { ConsultaCard } from "./components/consulta-card";
 import { DesafiosAbertos } from "./components/desafios-abertos";
 import { Hero } from "./components/hero";
@@ -22,6 +23,9 @@ export default function HomePage() {
               <DesafiosAbertos />
             </Suspense>
           </section>
+          <Suspense>
+            <CombosSection />
+          </Suspense>
           <HowItWorks />
         </div>
       </div>

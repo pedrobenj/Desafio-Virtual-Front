@@ -2,6 +2,7 @@ import "server-only";
 import { randomUUID } from "node:crypto";
 import type { NivelAcesso } from "@/enums/nivel-acesso.enum";
 import { administracaoRoutes } from "./handlers/administracao";
+import { combosPublicoRoutes, simulacaoComboRoutes } from "./handlers/combos-publico";
 import { comunicacaoRoutes } from "./handlers/comunicacao";
 import { desafiosRoutes } from "./handlers/desafios";
 import { exportacoesRoutes } from "./handlers/exportacoes";
@@ -18,6 +19,7 @@ import { store } from "./store";
 
 export const contractRoutes: MockRoute[] = [
   ...publicoRoutes,
+  ...combosPublicoRoutes,
   ...painelRoutes,
   ...administracaoRoutes,
   ...desafiosRoutes,
@@ -29,7 +31,7 @@ export const contractRoutes: MockRoute[] = [
   ...exportacoesRoutes,
   ...patrocinadoresRoutes,
 ];
-const routes = [...contractRoutes, ...simulacaoRoutes];
+const routes = [...contractRoutes, ...simulacaoRoutes, ...simulacaoComboRoutes];
 
 const LATENCY_MS = process.env.NODE_ENV === "test" ? 0 : 180;
 

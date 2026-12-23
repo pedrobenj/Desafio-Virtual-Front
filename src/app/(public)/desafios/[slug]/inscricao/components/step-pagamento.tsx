@@ -2,9 +2,8 @@
 
 import { useFormContext, useWatch } from "react-hook-form";
 import { PaymentMethodChoice } from "@/components/participant/payment-method-choice";
+import { TermsFields } from "@/components/participant/terms-fields";
 import { Card } from "@/components/ui/card";
-import { CheckboxRow } from "@/components/ui/checkbox-row";
-import { FormError } from "@/components/ui/form-error";
 import { MODALIDADE_LABEL } from "@/enums/modalidade.enum";
 import { formatKm, formatMoney } from "@/lib/utils/format";
 import type { InscricaoFormValues } from "@/lib/validations/forms/inscricao.schema";
@@ -15,7 +14,7 @@ interface StepPagamentoProps {
 }
 
 export function StepPagamento({ desafio }: StepPagamentoProps) {
-  const { control, setValue, register, formState } = useFormContext<InscricaoFormValues>();
+  const { control, setValue } = useFormContext<InscricaoFormValues>();
   const [meta, modalidade, forma] = useWatch({ control, name: ["metaMetros", "modalidade", "formaPagamento"] });
   return (
     <>
@@ -28,11 +27,7 @@ export function StepPagamento({ desafio }: StepPagamentoProps) {
         <strong className="display text-[44px] leading-none">{formatMoney(desafio.precoCentavos)}</strong>
       </Card>
       <PaymentMethodChoice value={forma} onChange={(value) => setValue("formaPagamento", value)} />
-      <div className="flex flex-col gap-1">
-        <CheckboxRow label="Li e aceito o regulamento do desafio." {...register("aceiteRegulamento")} />
-        <FormError>{formState.errors.aceiteRegulamento?.message}</FormError>
-        <CheckboxRow label="Quero receber avisos do desafio por WhatsApp (opcional)." {...register("consentimentoMensagens")} />
-      </div>
+      <TermsFields label="Li e aceito o regulamento do desafio." />
     </>
   );
 }

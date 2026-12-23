@@ -21,6 +21,9 @@ test("telas públicas cabem na largura e não dão erro", async ({ page }) => {
   await expectHealthy(page, "/desafios/cidade-noturna/inscricao", "Qual é a sua meta?");
   await expectHealthy(page, "/desafios/cidade-noturna/ranking", "1º");
   await expectHealthy(page, "/consulta", "Consultar meu desafio");
+  await expectHealthy(page, "/combos", "Separados custam");
+  await expectHealthy(page, "/combos/com_1/inscricao", "Quais são as suas metas?");
+  await expectHealthy(page, "/combos/nao-existe/inscricao", "Combo indisponível");
   await expectHealthy(page, "/loja", "Complete sua coleção");
   expect(errors).toEqual([]);
 });
