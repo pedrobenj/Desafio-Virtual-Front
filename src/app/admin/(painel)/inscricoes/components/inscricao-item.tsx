@@ -2,6 +2,7 @@
 
 import { Ellipsis } from "lucide-react";
 import { StatusPicker } from "@/components/admin/status-picker";
+import { AnimatedItem } from "@/components/motion/animated-item";
 import { Button } from "@/components/ui/button";
 import { WhatsappButton } from "@/components/ui/whatsapp-button";
 import { INSCRICAO_STATUS, INSCRICAO_STATUS_LABEL } from "@/enums/inscricao-status.enum";
@@ -19,7 +20,7 @@ export function InscricaoItem({ inscricao, onOpen }: InscricaoItemProps) {
   const change = useInscricaoStatus();
   const { participante, desafio, progresso, status } = inscricao;
   return (
-    <li className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
+    <AnimatedItem className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
       <button type="button" onClick={onOpen} className="flex-1 text-left">
         <strong className="text-lg leading-tight">{participante.nome}</strong>
         <span className="text-muted mt-0.5 block text-[15px]">
@@ -43,6 +44,6 @@ export function InscricaoItem({ inscricao, onOpen }: InscricaoItemProps) {
           <Ellipsis aria-hidden="true" />
         </Button>
       </div>
-    </li>
+    </AnimatedItem>
   );
 }

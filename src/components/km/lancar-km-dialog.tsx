@@ -17,15 +17,18 @@ import { queryKeys } from "@/lib/utils/query-keys";
 import { undoToast } from "@/lib/utils/undo-toast";
 import { createLancarKmSchema, type LancarKmFormValues } from "@/lib/validations/forms/lancar-km.schema";
 import type { InscricaoAdmin } from "@/types/admin-inscricao.interface";
+import type { MarcoPercentual } from "@/types/painel.interface";
 import { KmInput } from "./km-input";
 
 interface LancarKmDialogProps {
   open: boolean;
   onOpenChange: (open: boolean) => void;
   inscricao: InscricaoAdmin;
+  /** Marco mais alto que este lançamento atingiu, segundo a API. */
+  onMilestone?: (milestone: MarcoPercentual) => void;
 }
 
-export function LancarKmDialog({ open, onOpenChange, inscricao }: LancarKmDialogProps) {
+export function LancarKmDialog({ open, onOpenChange, inscricao, onMilestone }: LancarKmDialogProps) {
   const { participante, progresso, lancamento } = inscricao;
   const idempotency = useIdempotencyKey();
   const schema = useMemo(() => createLancarKmSchema(lancamento), [lancamento]);
@@ -57,6 +60,7 @@ export function LancarKmDialog({ open, onOpenChange, inscricao }: LancarKmDialog
         const top = result.marcosNovos.at(-1);
         const text = `${values.km} km para ${firstName(participante.nome)}.${top ? ` Passou de ${top}%!` : ""}`;
         undoToast(text, () => undo.mutate(result.registroId));
+        if (top) onMilestone?.(top);
         onOpenChange(false);
       },
       onError: (error) => {

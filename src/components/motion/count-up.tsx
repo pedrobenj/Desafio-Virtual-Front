@@ -6,12 +6,14 @@ import { useEffect, useRef } from "react";
 interface CountUpProps {
   value: number;
   format: (value: number) => string;
+  /** Em listas: não conta ao abrir, só quando o valor muda. */
+  onlyOnChange?: boolean;
 }
 
 /** O valor final já está no HTML; a contagem só troca o texto enquanto anima. */
-export function CountUp({ value, format }: CountUpProps) {
+export function CountUp({ value, format, onlyOnChange = false }: CountUpProps) {
   const element = useRef<HTMLSpanElement>(null);
-  const previous = useRef(0);
+  const previous = useRef(onlyOnChange ? value : 0);
   const formatter = useRef(format);
   const reduced = useReducedMotion();
   useEffect(() => {

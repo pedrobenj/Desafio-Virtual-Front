@@ -7,6 +7,7 @@ import {
   movePatrocinadorAction,
   savePatrocinadorAction,
 } from "@/app/actions/admin-patrocinadores.actions";
+import { AnimatedItem } from "@/components/motion/animated-item";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SwitchRow } from "@/components/ui/switch-row";
@@ -33,10 +34,11 @@ export function PatrocinadorCard({ patrocinador, isFirst, isLast, onEdit }: Patr
   const remove = useActionMutation(() => deletePatrocinadorAction(id), {
     invalidate,
     successMessage: "Patrocinador excluído.",
+    onSuccess: () => setIsConfirming(false),
     onError: () => setIsConfirming(false),
   });
   return (
-    <li className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
+    <AnimatedItem className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
       <div className="flex items-center gap-3">
         {logoUrl && (
           // eslint-disable-next-line @next/next/no-img-element
@@ -72,6 +74,6 @@ export function PatrocinadorCard({ patrocinador, isFirst, isLast, onEdit }: Patr
         isLoading={remove.isPending}
         onConfirm={() => remove.mutate(undefined)}
       />
-    </li>
+    </AnimatedItem>
   );
 }

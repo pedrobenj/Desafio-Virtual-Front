@@ -1,11 +1,11 @@
 "use client";
 
-import { ChevronDown } from "lucide-react";
 import { useState } from "react";
 import { toneVariants, type Tone } from "@/components/ui/badge";
 import { OptionList } from "@/components/ui/option-list";
 import { ResponsiveDialog } from "@/components/ui/responsive-dialog";
 import { cn } from "@/lib/utils/cn";
+import { StatusLabel } from "./status-label";
 
 interface StatusPickerProps<S extends string> {
   title: string;
@@ -28,10 +28,9 @@ export function StatusPicker<S extends string>({ title, status, statuses, labels
         aria-label={`${title}: ${labels[status]}. Alterar`}
         disabled={isSaving}
         onClick={() => setOpen(true)}
-        className={cn(toneVariants({ tone: tones[status] }), "flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-[14px] px-3.5 text-left font-semibold disabled:opacity-60")}
+        className={cn(toneVariants({ tone: tones[status] }), "flex min-h-11 min-w-0 flex-1 items-center justify-between gap-2 rounded-[14px] px-3.5 text-left font-semibold transition-colors duration-300 disabled:opacity-60")}
       >
-        <span className="truncate">{labels[status]}</span>
-        <ChevronDown className="size-[18px] flex-none" aria-hidden="true" />
+        <StatusLabel label={labels[status]} />
       </button>
       <ResponsiveDialog open={open} onOpenChange={setOpen} title={title}>
         <OptionList

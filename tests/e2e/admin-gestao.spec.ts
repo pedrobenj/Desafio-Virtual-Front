@@ -52,7 +52,11 @@ test("sorteia e mantém o histórico", async ({ page }) => {
   await page.getByRole("button", { name: "Sortear", exact: true }).click();
   await expect(page.getByText("3", { exact: true })).toBeVisible();
   await expect(page.getByText("Quem ganhou foi")).toBeHidden();
+  // Enquanto os nomes passam, o histórico não entrega quem ganhou.
+  await expect(page.getByText("3", { exact: true })).toBeHidden({ timeout: 5_000 });
+  await expect(page.locator("main ol li")).toHaveCount(0);
   await expect(page.getByText("Quem ganhou foi")).toBeVisible({ timeout: 8_000 });
+  await expect(page.locator("main ol li")).toHaveCount(1);
   await page.getByRole("button", { name: "Sortear outra pessoa" }).click();
   await page.getByRole("dialog").getByRole("button", { name: "Sortear" }).click();
   await expect(page.locator("main ol li")).toHaveCount(2, { timeout: 8_000 });
@@ -111,4 +115,15 @@ test("baixa a planilha de participantes", async ({ page }) => {
   const download = page.waitForEvent("download");
   await page.locator("main li").filter({ hasText: "Participantes e progresso" }).getByRole("button", { name: /CSV/ }).click();
   expect((await download).suggestedFilename()).toBe("participantes.csv");
+});
+
+test("apresenta o pódio do terceiro ao primeiro", async ({ page }) => {
+  await page.goto("/admin/premiacao");
+  const places = page.locator("main ol li");
+  await expect(places).toHaveCount(3);
+  await page.getByRole("button", { name: "Apresentar pódio" }).click();
+  // O terceiro já apareceu e o primeiro ainda não.
+  const shown = () => places.evaluateAll((items) => [items[2]!, items[0]!].map((item) => Number(getComputedStyle(item).opacity) > 0.5));
+  await expect.poll(shown, { intervals: [50] }).toEqual([true, false]);
+  await expect(places.nth(0)).toHaveCSS("opacity", "1");
 });

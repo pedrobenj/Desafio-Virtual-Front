@@ -1,6 +1,7 @@
 "use client";
 
 import { Download, SlidersHorizontal } from "lucide-react";
+import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { ChipGroup } from "@/components/ui/chip-group";
@@ -13,6 +14,7 @@ import { StatCard } from "@/components/ui/stat-card";
 import { StatGrid } from "@/components/ui/stat-grid";
 import { INSCRICAO_STATUS, INSCRICAO_STATUS_LABEL, type InscricaoStatus } from "@/enums/inscricao-status.enum";
 import { useInscricoes } from "@/hooks/data/use-inscricoes";
+import { useSettledKey } from "@/hooks/use-settled-key";
 import { formatMoney, formatNumber } from "@/lib/utils/format";
 import { useInscricaoFilterStore } from "@/stores/inscricao-filter.store";
 import type { InscricaoAdmin } from "@/types/admin-inscricao.interface";
@@ -29,6 +31,7 @@ const STATUS_CHIPS: { value: InscricaoStatus | null; label: string }[] = [
 export function InscricoesView() {
   const { busca, filter, setBusca, patch, clear } = useInscricaoFilterStore();
   const query = useInscricoes({ ...filter, busca });
+  const listKey = useSettledKey({ ...filter, busca }, query.isPlaceholderData);
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [selected, setSelected] = useState<InscricaoAdmin | null>(null);
@@ -75,10 +78,12 @@ export function InscricoesView() {
       >
         {(data) => (
           <>
-            <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-              {data.items.map((inscricao) => (
-                <InscricaoItem key={inscricao.id} inscricao={inscricao} onOpen={() => setSelected(inscricao)} />
-              ))}
+            <ul key={listKey} className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
+              <AnimatePresence initial={false}>
+                {data.items.map((inscricao) => (
+                  <InscricaoItem key={inscricao.id} inscricao={inscricao} onOpen={() => setSelected(inscricao)} />
+                ))}
+              </AnimatePresence>
             </ul>
             <LoadMore hasMore={query.hasNextPage} isLoading={query.isFetchingNextPage} onLoad={() => void query.fetchNextPage()} />
           </>

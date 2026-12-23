@@ -2,6 +2,7 @@
 
 import { useState } from "react";
 import { resolveConferenciaAction } from "@/app/actions/admin-cadastros.actions";
+import { AnimatedItem } from "@/components/motion/animated-item";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
@@ -27,7 +28,7 @@ export function ConferenciaCard({ conferencia, onEdit }: ConferenciaCardProps) {
     onError: () => setIsConfirming(false),
   });
   return (
-    <li className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
+    <AnimatedItem className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
       <Badge tone="warning" className="self-start">
         {CONFERENCIA_TIPO_LABEL[tipo]}
       </Badge>
@@ -67,6 +68,6 @@ export function ConferenciaCard({ conferencia, onEdit }: ConferenciaCardProps) {
         isLoading={resolve.isPending}
         onConfirm={() => resolve.mutate("aceitar_sugestao")}
       />
-    </li>
+    </AnimatedItem>
   );
 }

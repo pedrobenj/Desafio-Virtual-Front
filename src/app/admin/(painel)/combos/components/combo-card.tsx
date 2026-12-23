@@ -4,6 +4,7 @@ import { Pencil, Trash2 } from "lucide-react";
 import { useState } from "react";
 import { deleteComboAction, saveComboAction } from "@/app/actions/admin-vendas.actions";
 import { ProductArt } from "@/components/brand/product-art";
+import { AnimatedItem } from "@/components/motion/animated-item";
 import { Button } from "@/components/ui/button";
 import { ConfirmDialog } from "@/components/ui/confirm-dialog";
 import { SwitchRow } from "@/components/ui/switch-row";
@@ -28,10 +29,11 @@ export function ComboCard({ combo, onEdit }: ComboCardProps) {
   const remove = useActionMutation(() => deleteComboAction(id), {
     invalidate,
     successMessage: "Combo excluído.",
+    onSuccess: () => setIsConfirming(false),
     onError: () => setIsConfirming(false),
   });
   return (
-    <li className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
+    <AnimatedItem className="bg-surface rounded-card flex flex-col gap-3 p-4 shadow-[0_1px_0_var(--edge)]">
       <div className="flex -space-x-3" aria-hidden="true">
         {desafios.map((desafio) => (
           <ProductArt key={desafio.id} ilustracao={desafio.ilustracao} className="size-16 border-4" />
@@ -67,6 +69,6 @@ export function ComboCard({ combo, onEdit }: ComboCardProps) {
         isLoading={remove.isPending}
         onConfirm={() => remove.mutate(undefined)}
       />
-    </li>
+    </AnimatedItem>
   );
 }

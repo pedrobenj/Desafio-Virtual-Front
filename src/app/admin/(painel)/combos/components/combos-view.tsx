@@ -2,6 +2,7 @@
 
 import { Plus } from "lucide-react";
 import Link from "next/link";
+import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { fetchCombosAction } from "@/app/actions/admin-vendas.actions";
 import { Button } from "@/components/ui/button";
@@ -35,9 +36,11 @@ export function CombosView() {
       >
         {(items) => (
           <ul className="grid gap-3 md:grid-cols-2 xl:grid-cols-3">
-            {items.map((combo) => (
-              <ComboCard key={combo.id} combo={combo} onEdit={() => setForm({ combo })} />
-            ))}
+            <AnimatePresence initial={false}>
+              {items.map((combo) => (
+                <ComboCard key={combo.id} combo={combo} onEdit={() => setForm({ combo })} />
+              ))}
+            </AnimatePresence>
           </ul>
         )}
       </QueryState>

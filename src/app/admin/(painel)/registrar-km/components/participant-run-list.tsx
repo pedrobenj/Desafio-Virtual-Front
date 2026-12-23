@@ -1,6 +1,6 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { LancarKmDialog } from "@/components/km/lancar-km-dialog";
 import { EmptyState } from "@/components/ui/empty-state";
 import { LoadMore } from "@/components/ui/load-more";
@@ -9,7 +9,10 @@ import { SearchField } from "@/components/ui/search-field";
 import { SkeletonList } from "@/components/ui/skeleton-list";
 import { useInscricoes } from "@/hooks/data/use-inscricoes";
 import type { InscricaoAdmin } from "@/types/admin-inscricao.interface";
+import type { MarcoPercentual } from "@/types/painel.interface";
 import { ParticipantRunItem } from "./participant-run-item";
+
+const STAMP_MS = 2600;
 
 interface ParticipantRunListProps {
   desafioId: string;
@@ -18,6 +21,12 @@ interface ParticipantRunListProps {
 export function ParticipantRunList({ desafioId }: ParticipantRunListProps) {
   const [busca, setBusca] = useState("");
   const [selected, setSelected] = useState<InscricaoAdmin | null>(null);
+  const [stamp, setStamp] = useState<{ id: string; milestone: MarcoPercentual } | null>(null);
+  useEffect(() => {
+    if (!stamp) return;
+    const timer = setTimeout(() => setStamp(null), STAMP_MS);
+    return () => clearTimeout(timer);
+  }, [stamp]);
   const query = useInscricoes({ desafioId, ativas: true, busca, limite: 24 });
   return (
     <>
@@ -32,14 +41,22 @@ export function ParticipantRunList({ desafioId }: ParticipantRunListProps) {
           <>
             <ul className="grid gap-2.5 md:grid-cols-2 xl:grid-cols-3">
               {data.items.map((inscricao) => (
-                <ParticipantRunItem key={inscricao.id} inscricao={inscricao} onSelect={() => setSelected(inscricao)} />
+                <ParticipantRunItem key={inscricao.id} inscricao={inscricao} milestone={stamp?.id === inscricao.id ? stamp.milestone : null} onSelect={() => setSelected(inscricao)} />
               ))}
             </ul>
             <LoadMore hasMore={query.hasNextPage} isLoading={query.isFetchingNextPage} onLoad={() => void query.fetchNextPage()} />
           </>
         )}
       </QueryState>
-      {selected && <LancarKmDialog key={selected.id} open onOpenChange={(open) => !open && setSelected(null)} inscricao={selected} />}
+      {selected && (
+        <LancarKmDialog
+          key={selected.id}
+          open
+          onOpenChange={(open) => !open && setSelected(null)}
+          inscricao={selected}
+          onMilestone={(milestone) => setStamp({ id: selected.id, milestone })}
+        />
+      )}
     </>
   );
 }

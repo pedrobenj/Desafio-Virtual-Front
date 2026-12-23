@@ -22,6 +22,8 @@ interface BarChartProps {
 }
 
 const MAX_TICKS = 6;
+/** As barras crescem da esquerda para a direita neste tempo, sejam quantas forem. */
+const SWEEP_SECONDS = 0.35;
 
 export function BarChart({ title, data, format, selectedKey, onSelect }: BarChartProps) {
   const [ownKey, setOwnKey] = useState<string | null>(null);
@@ -41,9 +43,10 @@ export function BarChart({ title, data, format, selectedKey, onSelect }: BarChar
         )}
       </p>
       <div role="group" aria-label={title} className="border-line flex h-40 items-end border-b" onMouseLeave={() => setHoverKey(null)}>
-        {data.map((item) => (
+        {data.map((item, index) => (
           <BarColumn
             key={item.key}
+            delay={(index / data.length) * SWEEP_SECONDS}
             percent={(item.value / max) * 100}
             label={`${item.label}: ${format(item.value)}`}
             isActive={item.key === activeKey}

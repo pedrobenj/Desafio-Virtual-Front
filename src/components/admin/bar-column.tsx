@@ -6,6 +6,8 @@ import { cn } from "@/lib/utils/cn";
 
 interface BarColumnProps {
   percent: number;
+  /** Espera, em segundos, antes de crescer. */
+  delay: number;
   label: string;
   isActive: boolean;
   onHover: () => void;
@@ -13,7 +15,7 @@ interface BarColumnProps {
 }
 
 /** A coluna inteira é a área de toque; a barra é só o desenho. */
-export function BarColumn({ percent, label, isActive, onHover, onSelect }: BarColumnProps) {
+export function BarColumn({ percent, delay, label, isActive, onHover, onSelect }: BarColumnProps) {
   return (
     <button
       type="button"
@@ -27,7 +29,7 @@ export function BarColumn({ percent, label, isActive, onHover, onSelect }: BarCo
       <motion.span
         initial={{ scaleY: 0 }}
         animate={{ scaleY: 1 }}
-        transition={{ duration: 0.5, ease: EASE_OUT }}
+        transition={{ duration: 0.4, ease: EASE_OUT, delay }}
         style={{ height: percent > 0 ? `max(3px, ${percent}%)` : 0 }}
         className={cn("block w-full max-w-9 origin-bottom rounded-t-[4px]", isActive ? "bg-cta" : "bg-chart")}
       />

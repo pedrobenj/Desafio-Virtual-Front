@@ -1,5 +1,6 @@
 "use client";
 
+import { AnimatePresence } from "motion/react";
 import { useState } from "react";
 import { fetchConferenciasAction } from "@/app/actions/admin-cadastros.actions";
 import { ParticipanteDialog } from "@/components/admin/participante-dialog";
@@ -34,9 +35,11 @@ export function ConferenciaView() {
               </Card>
               {items.length ? (
                 <ul className="grid gap-3 md:grid-cols-2">
-                  {items.map((conferencia) => (
-                    <ConferenciaCard key={conferencia.id} conferencia={conferencia} onEdit={() => setEditingId(conferencia.participante.id)} />
-                  ))}
+                  <AnimatePresence initial={false}>
+                    {items.map((conferencia) => (
+                      <ConferenciaCard key={conferencia.id} conferencia={conferencia} onEdit={() => setEditingId(conferencia.participante.id)} />
+                    ))}
+                  </AnimatePresence>
                 </ul>
               ) : (
                 <EmptyState title="Tudo conferido" description="As medalhas podem sair com os endereços certos." />

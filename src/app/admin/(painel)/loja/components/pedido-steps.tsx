@@ -26,7 +26,9 @@ export function PedidoSteps({ status }: PedidoStepsProps) {
       </span>
       <span aria-hidden="true" className="flex gap-1">
         {PEDIDO_FLOW.map((step, index) => (
-          <span key={step} className={cn("h-2 flex-1 rounded-full", index <= current ? "bg-success" : "bg-track")} />
+          <span key={step} className="bg-track h-2 flex-1 overflow-hidden rounded-full">
+            <span className={cn("bg-success block h-full origin-left transition-transform duration-300 ease-out", index > current && "scale-x-0")} />
+          </span>
         ))}
       </span>
     </div>
