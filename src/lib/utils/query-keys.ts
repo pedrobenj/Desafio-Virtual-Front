@@ -1,4 +1,5 @@
 import type { FiltroInscricoes } from "@/types/admin-inscricao.interface";
+import type { FiltroPedidos } from "@/types/loja.interface";
 import type { FiltroParticipantes } from "@/types/participante.interface";
 import type { FiltroClassificacao } from "@/types/ranking.interface";
 import type { FiltroEntregas } from "@/types/resultado.interface";
@@ -31,7 +32,7 @@ export const queryKeys = {
     comprasCombo: (status: string | null) => ["admin", "compras-combo", status] as const,
     faturamento: (mes: string | null) => ["admin", "faturamento", mes] as const,
     produtos: ["admin", "produtos"] as const,
-    pedidos: (status: string | null) => ["admin", "pedidos", status] as const,
+    pedidos: (filtro: FiltroPedidos) => ["admin", "pedidos", filtro] as const,
     publicos: (desafioId: string) => ["admin", "publicos", desafioId] as const,
     notificacoes: ["admin", "notificacoes"] as const,
     automaticas: ["admin", "automaticas"] as const,

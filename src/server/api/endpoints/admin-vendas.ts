@@ -15,7 +15,7 @@ import {
   medalhaSchema,
   medalhasSchema,
 } from "@/lib/validations/contract/venda.schema";
-import type { MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
+import type { FiltroPedidos, MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
 import type {
   EditarMedalhaRequest,
   MudarStatusCompraRequest,
@@ -50,7 +50,7 @@ export const createProduto = (body: SalvarProdutoRequest) =>
   adminRequest({ method: "POST", path: "/admin/produtos", body, schema: produtoAdminSchema });
 export const updateProduto = (id: string, body: SalvarProdutoRequest) =>
   adminRequest({ method: "PUT", path: `/admin/produtos/${segment(id)}`, body, schema: produtoAdminSchema });
-export const listPedidos = (status: string | null) =>
-  adminRequest({ path: "/admin/pedidos", query: { status }, schema: pedidosAdminSchema });
+export const listPedidos = (query: FiltroPedidos) =>
+  adminRequest({ path: "/admin/pedidos", query, schema: pedidosAdminSchema });
 export const changePedidoStatus = (id: string, body: MudarStatusPedidoRequest) =>
   adminRequest({ method: "PATCH", path: `/admin/pedidos/${segment(id)}/status`, body, schema: pedidoAdminSchema });

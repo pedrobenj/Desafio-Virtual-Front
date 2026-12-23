@@ -2,12 +2,14 @@ import { z } from "zod";
 import { FORMA_PAGAMENTO } from "@/enums/forma-pagamento.enum";
 import { ILUSTRACAO_DESAFIO, ILUSTRACAO_PRODUTO } from "@/enums/ilustracao.enum";
 import { PEDIDO_STATUS } from "@/enums/pedido-status.enum";
+import { REGIAO } from "@/enums/regiao.enum";
 import {
   centavosSchema,
   diaSchema,
   idSchema,
   listaSchema,
   nomeCompletoSchema,
+  ufSchema,
   whatsappSchema,
 } from "./common.schema";
 import { enderecoRequestSchema } from "./endereco.schema";
@@ -64,12 +66,33 @@ export const pedidoAdminSchema = z.object({
   codigo: z.string(),
   participanteNome: z.string(),
   cidade: z.string(),
+  uf: z.string(),
   data: diaSchema,
   itens: z.array(z.object({ nome: z.string(), quantidade: z.number().int().positive() })),
   totalCentavos: centavosSchema,
   status: z.enum(PEDIDO_STATUS),
 });
-export const pedidosAdminSchema = listaSchema(pedidoAdminSchema);
+export const pedidosAdminSchema = listaSchema(pedidoAdminSchema).extend({
+  cidades: z.array(z.string()),
+  produtos: z.array(z.object({ id: idSchema, nome: z.string() })),
+  resumo: z.object({
+    pedidos: z.number().int(),
+    itens: z.number().int(),
+    totalCentavos: centavosSchema,
+    porUf: z.array(z.object({ uf: ufSchema, pedidos: z.number().int(), itens: z.number().int(), totalCentavos: centavosSchema })),
+    separacao: z.array(z.object({ produtoId: idSchema, nome: z.string(), quantidade: z.number().int().positive() })),
+  }),
+});
+export const filtroPedidosSchema = z.strictObject({
+  status: z.enum(PEDIDO_STATUS).optional(),
+  regiao: z.enum(REGIAO).optional(),
+  uf: ufSchema.optional(),
+  cidade: z.string().max(120).optional(),
+  produtoId: idSchema.optional(),
+  de: diaSchema.optional(),
+  ate: diaSchema.optional(),
+  cursor: z.string().optional(),
+});
 
 export const mudarStatusPedidoRequestSchema = z.strictObject({
   status: z.enum(PEDIDO_STATUS),

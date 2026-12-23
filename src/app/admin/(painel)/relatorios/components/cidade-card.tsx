@@ -6,15 +6,16 @@ import { EntregaRow } from "./entrega-row";
 interface CidadeCardProps {
   cidade: string;
   entregas: Entrega[];
+  showDesafio: boolean;
 }
 
-export function CidadeCard({ cidade, entregas }: CidadeCardProps) {
+export function CidadeCard({ cidade, entregas, showDesafio }: CidadeCardProps) {
   return (
     <Card>
       <SectionTitle>{cidade}</SectionTitle>
       <ul className="divide-track divide-y">
         {entregas.map((entrega) => (
-          <EntregaRow key={entrega.inscricaoId} entrega={entrega} />
+          <EntregaRow key={entrega.inscricaoId} entrega={entrega} showDesafio={showDesafio} />
         ))}
       </ul>
     </Card>

@@ -12,9 +12,11 @@ import type { Entrega } from "@/types/resultado.interface";
 
 interface EntregaRowProps {
   entrega: Entrega;
+  /** Com vários desafios juntos, diz de qual é a medalha. */
+  showDesafio: boolean;
 }
 
-export function EntregaRow({ entrega }: EntregaRowProps) {
+export function EntregaRow({ entrega, showDesafio }: EntregaRowProps) {
   const change = useStatusChange<EntregaStatus>(
     changeEntregaStatusAction,
     (status) => `Medalha de ${entrega.participanteNome}: ${ENTREGA_STATUS_LABEL[status].toLowerCase()}.`,
@@ -24,6 +26,12 @@ export function EntregaRow({ entrega }: EntregaRowProps) {
       <div className="min-w-0">
         <strong>{entrega.participanteNome}</strong>
         <span className="text-muted block text-[15px]">
+          {showDesafio && (
+            <>
+              {entrega.desafioNome}
+              <br />
+            </>
+          )}
           {formatKm(entrega.distanciaMetros, 1)} de {formatKm(entrega.metaMetros)}
           <br />
           {FORMA_ENTREGA_LABEL[entrega.forma]}

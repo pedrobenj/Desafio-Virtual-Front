@@ -3,8 +3,8 @@
 import { updateTag } from "next/cache";
 import { z } from "zod";
 import { COMPRA_COMBO_STATUS, type CompraComboStatus } from "@/enums/compra-combo-status.enum";
-import { PEDIDO_STATUS, type PedidoStatus } from "@/enums/pedido-status.enum";
 import {
+  filtroPedidosSchema,
   mudarStatusPedidoRequestSchema,
   salvarProdutoRequestSchema,
 } from "@/lib/validations/contract/loja.schema";
@@ -16,7 +16,7 @@ import {
 import { parseInput, respondAsAdmin } from "@/server/action";
 import * as api from "@/server/api/endpoints/admin-vendas";
 import { COMBOS_TAG } from "@/server/api/endpoints/publico";
-import type { MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
+import type { FiltroPedidos, MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
 import type {
   EditarMedalhaRequest,
   MudarStatusCompraRequest,
@@ -77,8 +77,8 @@ export async function saveProdutoAction(id: string | null, input: SalvarProdutoR
   });
 }
 
-export async function fetchPedidosAction(status: PedidoStatus | null) {
-  return respondAsAdmin(async () => (await api.listPedidos(parseInput(z.enum(PEDIDO_STATUS).nullable(), status))).items);
+export async function fetchPedidosAction(filtro: FiltroPedidos) {
+  return respondAsAdmin(() => api.listPedidos(parseInput(filtroPedidosSchema, filtro)));
 }
 
 export async function changePedidoStatusAction(id: string, input: MudarStatusPedidoRequest) {

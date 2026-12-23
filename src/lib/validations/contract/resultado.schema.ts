@@ -3,6 +3,7 @@ import { DESAFIO_STATUS } from "@/enums/desafio-status.enum";
 import { ENTREGA_STATUS } from "@/enums/entrega-status.enum";
 import { FORMA_ENTREGA } from "@/enums/forma-entrega.enum";
 import { MODALIDADE } from "@/enums/modalidade.enum";
+import { REGIAO } from "@/enums/regiao.enum";
 import { SITUACAO_PARTICIPACAO } from "@/enums/situacao-participacao.enum";
 import {
   diaSchema,
@@ -68,6 +69,7 @@ export const sorteiosSchema = listaSchema(sorteioSchema).extend({
 
 export const entregaSchema = z.object({
   inscricaoId: idSchema,
+  desafioNome: z.string(),
   participanteNome: z.string(),
   cidade: z.string(),
   uf: z.string(),
@@ -79,7 +81,6 @@ export const entregaSchema = z.object({
 });
 export const entregasSchema = listaSchema(entregaSchema).extend({
   cidades: z.array(z.string()),
-  ufs: z.array(z.string()),
   resumo: z.object({
     participantes: z.number().int(),
     cidades: z.number().int(),
@@ -89,6 +90,7 @@ export const entregasSchema = listaSchema(entregaSchema).extend({
 });
 export const filtroEntregasSchema = z.strictObject({
   desafioId: idSchema.optional(),
+  regiao: z.enum(REGIAO).optional(),
   uf: z.string().optional(),
   cidade: z.string().optional(),
   metaMetros: z.coerce.number().int().positive().optional(),

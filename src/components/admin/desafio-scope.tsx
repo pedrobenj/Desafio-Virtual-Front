@@ -12,12 +12,16 @@ import { useDesafiosAdmin } from "@/hooks/data/use-desafios-admin";
 import { useAdminChallengeStore } from "@/stores/admin-challenge.store";
 import type { DesafioAdmin } from "@/types/desafio.interface";
 
+const ALL = "todos";
+
 interface DesafioScopeProps {
+  /** Acrescenta "Todos os desafios" à lista, para telas que sabem juntar. */
+  allOption?: { isActive: boolean; onChange: (isActive: boolean) => void };
   children: (desafio: DesafioAdmin) => ReactNode;
 }
 
 /** Seletor de desafio no topo e o conteúdo do desafio escolhido abaixo. */
-export function DesafioScope({ children }: DesafioScopeProps) {
+export function DesafioScope({ allOption, children }: DesafioScopeProps) {
   const query = useDesafiosAdmin();
   const { desafioId, select } = useAdminChallengeStore();
   return (
@@ -46,10 +50,16 @@ export function DesafioScope({ children }: DesafioScopeProps) {
           <>
             <OptionPicker
               title="Desafio"
-              value={current.id}
-              onChange={select}
+              value={allOption?.isActive ? ALL : current.id}
+              onChange={(id) => {
+                allOption?.onChange(id === ALL);
+                if (id !== ALL) select(id);
+              }}
               className="md:max-w-md"
-              options={desafios.map((item) => ({ value: item.id, label: item.nome, detail: DESAFIO_STATUS_LABEL[item.status] }))}
+              options={[
+                ...(allOption ? [{ value: ALL, label: "Todos os desafios" }] : []),
+                ...desafios.map((item) => ({ value: item.id, label: item.nome, detail: DESAFIO_STATUS_LABEL[item.status] })),
+              ]}
             />
             {children(current)}
           </>

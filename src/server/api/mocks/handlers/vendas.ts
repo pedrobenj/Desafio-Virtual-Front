@@ -1,5 +1,6 @@
 import "server-only";
 import {
+  filtroPedidosSchema,
   mudarStatusPedidoRequestSchema,
   salvarProdutoRequestSchema,
 } from "@/lib/validations/contract/loja.schema";
@@ -9,8 +10,10 @@ import {
   salvarComboRequestSchema,
 } from "@/lib/validations/contract/venda.schema";
 import { PEDIDO_FLOW } from "@/enums/pedido-status.enum";
+import { regiaoOf } from "@/lib/utils/uf";
+import type { FiltroPedidos } from "@/types/loja.interface";
 import type { MockCombo, MockCompraCombo, MockDesafio, MockPedido } from "../entities.interface";
-import { all, conflict, notFound, route, ruleError } from "../http";
+import { all, conflict, notFound, paginate, parseQuery, route, ruleError } from "../http";
 import { desafioById, findOrThrow, holdsSeat, medalStock, participanteById } from "../rules";
 import { nextId, publicCode, store } from "../store";
 import { takeStock } from "./publico";
@@ -115,10 +118,54 @@ export function payments() {
   ];
 }
 
+function placeOf({ cidade: label }: Pick<MockPedido, "cidade">) {
+  const [cidade = "", uf = ""] = label.split(", ");
+  return { cidade, uf };
+}
+
 const toPedido = ({ formaPagamento: _forma, cobranca: _cobranca, itens, ...pedido }: MockPedido) => ({
   ...pedido,
+  ...placeOf(pedido),
   itens: itens.map(({ nome, quantidade }) => ({ nome, quantidade })),
 });
+
+const unitsOf = (pedido: MockPedido) => pedido.itens.reduce((sum, item) => sum + item.quantidade, 0);
+const sumBy = <T>(items: T[], read: (item: T) => number) => items.reduce((sum, item) => sum + read(item), 0);
+
+export function listPedidos(filter: FiltroPedidos) {
+  const inScope = store().pedidos.filter(
+    (item) =>
+      (!filter.produtoId || item.itens.some(({ produtoId }) => produtoId === filter.produtoId)) &&
+      (!filter.de || item.data >= filter.de) &&
+      (!filter.ate || item.data <= filter.ate) &&
+      (!filter.regiao || regiaoOf(placeOf(item).uf) === filter.regiao),
+  );
+  const matchesStatus = (item: MockPedido) => !filter.status || item.status === filter.status;
+  const inState = inScope.filter((item) => !filter.uf || placeOf(item).uf === filter.uf);
+  const inPlace = inState.filter((item) => !filter.cidade || placeOf(item).cidade === filter.cidade);
+  return { inScope: inScope.filter(matchesStatus), inState, inPlace, items: inPlace.filter(matchesStatus) };
+}
+
+function summarizeOrders(filter: FiltroPedidos) {
+  const { inScope, inPlace, items } = listPedidos(filter);
+  const isValid = (item: MockPedido) => item.status !== "cancelado";
+  const byState = Map.groupBy(inScope.filter((item) => isValid(item) && regiaoOf(placeOf(item).uf)), (item) => placeOf(item).uf);
+  const toPick = inPlace
+    .filter((item) => item.status === "pago")
+    .flatMap((item) => item.itens)
+    .filter((item) => !filter.produtoId || item.produtoId === filter.produtoId);
+  return {
+    pedidos: items.length,
+    itens: sumBy(items.filter(isValid), unitsOf),
+    totalCentavos: sumBy(items.filter(isValid), (item) => item.totalCentavos),
+    porUf: [...byState]
+      .map(([uf, orders]) => ({ uf, pedidos: orders.length, itens: sumBy(orders, unitsOf), totalCentavos: sumBy(orders, (item) => item.totalCentavos) }))
+      .sort((a, b) => b.pedidos - a.pedidos || b.totalCentavos - a.totalCentavos || a.uf.localeCompare(b.uf)),
+    separacao: [...Map.groupBy(toPick, (item) => item.produtoId)]
+      .map(([produtoId, group]) => ({ produtoId, nome: group[0]!.nome, quantidade: sumBy(group, (item) => item.quantidade) }))
+      .sort((a, b) => b.quantidade - a.quantidade),
+  };
+}
 
 export const vendasRoutes = [
   route("GET /admin/medalhas", { auth: "admin" }, () => {
@@ -239,8 +286,18 @@ export const vendasRoutes = [
     assertProductStock(body);
     return Object.assign(produto, body);
   }),
-  route("GET /admin/pedidos", { auth: "admin" }, ({ query }) =>
-    all(store().pedidos.filter((item) => !query.status || item.status === query.status).map(toPedido)),
+  route("GET /admin/pedidos", { auth: "admin" }, ({ query }) => {
+    const filter = parseQuery(filtroPedidosSchema, query);
+    const { inState, items } = listPedidos(filter);
+    // Produtos já vendidos, mesmo que tenham saído da loja.
+    const sold = new Map(store().pedidos.flatMap((pedido) => pedido.itens.map((item) => [item.produtoId, item.nome] as const)));
+    return {
+      ...paginate(items.map(toPedido), filter.cursor, 24),
+      cidades: [...new Set(inState.map((item) => placeOf(item).cidade))].sort((a, b) => a.localeCompare(b, "pt-BR")),
+      produtos: [...sold].map(([id, nome]) => ({ id, nome })).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
+      resumo: summarizeOrders(filter),
+    };
+  }
   ),
   route(
     "PATCH /admin/pedidos/:id/status",

@@ -9,7 +9,7 @@ import type {
   MockRegistro,
   MockStore,
 } from "./entities.interface";
-import { findCep, MOCK_CEPS } from "./municipios";
+import { cityLabel, findCep, findMunicipio, MOCK_CEPS, NATIONAL_CEPS } from "./municipios";
 
 /** Pessoas, telefones e valores são fictícios. Nunca use dados de `referencias/` aqui. */
 export const DEMO_WHATSAPP = "+5585955500142";
@@ -247,6 +247,12 @@ export function createSeed(): MockStore {
   Object.assign(participantes[14]!, { cep: null });
   Object.assign(participantes[7]!, { nome: participantes[2]!.nome });
 
+  // Vinte pessoas espalhadas pelo país.
+  participantes.slice(60, 80).forEach((participante, index) => {
+    const [cep, codigoIbge] = NATIONAL_CEPS[index % NATIONAL_CEPS.length]!;
+    Object.assign(participante, { cep, codigoIbge, cidade: cityLabel(findMunicipio(codigoIbge)!) });
+  });
+
   const marcos = inscricoes.flatMap((inscricao) => {
     const runs = registros.filter((registro) => registro.inscricaoId === inscricao.id).sort((a, b) => a.criadoEm.localeCompare(b.criadoEm));
     return ([25, 50, 75, 100] as MarcoPercentual[]).flatMap((percentual) => {
@@ -303,6 +309,21 @@ export function createSeed(): MockStore {
     [52, 0, 2, "enviado", "2026-11-28"],
     [60, 2, 1, "entregue", "2026-10-22"],
     [61, 0, 1, "entregue", "2026-10-09"],
+    [62, 0, 2, "pago", "2026-12-21"],
+    [63, 1, 1, "pago", "2026-12-21"],
+    [64, 1, 3, "pago", "2026-12-18"],
+    [65, 0, 1, "separado", "2026-12-17"],
+    [66, 0, 1, "pago", "2026-12-17"],
+    [67, 1, 2, "aguardando", "2026-12-22"],
+    [68, 0, 3, "pago", "2026-12-15"],
+    [69, 1, 1, "enviado", "2026-12-10"],
+    [70, 0, 1, "pago", "2026-12-14"],
+    [71, 1, 2, "enviado", "2026-12-08"],
+    [68, 1, 1, "entregue", "2026-11-20"],
+    [72, 0, 1, "cancelado", "2026-12-05"],
+    [28, 0, 2, "pago", "2026-12-19"],
+    [33, 1, 1, "separado", "2026-12-13"],
+    [36, 0, 1, "enviado", "2026-12-03"],
   ];
   const pedidos = orders.map(([person, product, quantidade, status, data], index) => ({
     id: `ped_${orders.length - index}`,
@@ -316,6 +337,7 @@ export function createSeed(): MockStore {
     status,
     cobranca: null,
   }));
+  pedidos.sort((a, b) => b.data.localeCompare(a.data));
 
   return {
     desafios,

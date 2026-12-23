@@ -18,7 +18,8 @@ import { CidadeCard } from "./cidade-card";
 import { EntregaFilterDialog } from "./entrega-filter-dialog";
 
 interface EntregasReportProps {
-  desafioId: string;
+  /** Sem ele, junta todos os desafios. */
+  desafioId: string | undefined;
 }
 
 export function EntregasReport({ desafioId }: EntregasReportProps) {
@@ -73,7 +74,7 @@ export function EntregasReport({ desafioId }: EntregasReportProps) {
               </StatGrid>
               <div className="grid gap-3 lg:grid-cols-2 lg:items-start">
                 {cidades.map(([cidade, entregas]) => (
-                  <CidadeCard key={cidade} cidade={cidade} entregas={entregas} />
+                  <CidadeCard key={cidade} cidade={cidade} entregas={entregas} showDesafio={!desafioId} />
                 ))}
               </div>
               <LoadMore hasMore={query.hasNextPage} isLoading={query.isFetchingNextPage} onLoad={() => void query.fetchNextPage()} />
@@ -85,7 +86,6 @@ export function EntregasReport({ desafioId }: EntregasReportProps) {
         open={isFilterOpen}
         onOpenChange={setIsFilterOpen}
         cidades={query.data?.cidades ?? []}
-        ufs={query.data?.ufs ?? []}
         total={query.data?.resumo.participantes}
       />
     </>

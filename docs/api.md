@@ -131,7 +131,7 @@ Vale para o backend, o front e o mock. **Mudou aqui, muda nos três no mesmo PR.
 | `POST` | `/admin/desafios/:id/premiacao/publicacao` | `admin` | Publica. Só com o desafio finalizado |
 | `GET` | `/admin/desafios/:id/sorteios` | `admin` | Histórico e quantos concorrem agora |
 | `POST` | `/admin/desafios/:id/sorteios` | `admin` | Sorteia na API, com `crypto`. O anterior continua no histórico |
-| `GET` | `/admin/entregas` | `admin` | Filtros: `desafioId`, `uf`, `cidade`, `metaMetros`, `situacao`, `status`, `forma`, `cursor` |
+| `GET` | `/admin/entregas` | `admin` | Filtros: `desafioId` (sem ele, todos os desafios), `regiao`, `uf`, `cidade`, `metaMetros`, `situacao`, `status`, `forma`, `cursor` |
 | `PATCH` | `/admin/entregas/:inscricaoId/status` | `admin` | Muda com `statusEsperado`. `422 META_NAO_CONCLUIDA` |
 | `POST` | `/admin/exportacoes` | `admin` | Devolve o arquivo em `xlsx`, `csv` ou `pdf`, com fórmulas neutralizadas |
 
@@ -153,8 +153,15 @@ Sem `metaMetros` e `modalidade`, ranking e premiação abrem na categoria com ma
 | `GET` | `/admin/produtos` | `admin` | Produtos da loja |
 | `POST` | `/admin/produtos` | `admin` | Cria |
 | `PUT` | `/admin/produtos/:id` | `admin` | Edita. `422 SEM_ESTOQUE` ao ativar sem estoque |
-| `GET` | `/admin/pedidos` | `admin` | Filtro: `status` |
+| `GET` | `/admin/pedidos` | `admin` | Filtros: `status`, `regiao`, `uf`, `cidade`, `produtoId`, `de`, `ate`, `cursor`. Traz `resumo` |
 | `PATCH` | `/admin/pedidos/:id/status` | `admin` | Só para a etapa seguinte. Baixa o estoque ao virar `pago` |
+
+Regras de `resumo` em `/admin/pedidos`:
+
+- `itens` e `totalCentavos` não contam pedidos cancelados.
+- `porUf` ignora `uf` e `cidade`, para os outros estados continuarem à vista, e vem do maior para o menor.
+- `separacao` soma as unidades dos pedidos `pago`, qualquer que seja o `status` filtrado. Com `produtoId`, só a desse produto.
+- `cidades` respeita `regiao` e `uf`. `regiao` é `norte`, `nordeste`, `centro_oeste`, `sudeste` ou `sul`; vale também em `/admin/entregas`.
 
 ## Admin: comunicação
 

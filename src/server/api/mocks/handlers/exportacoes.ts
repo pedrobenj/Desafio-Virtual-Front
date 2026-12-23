@@ -1,4 +1,5 @@
 import "server-only";
+import { PEDIDO_STATUS_LABEL } from "@/enums/pedido-status.enum";
 import { ENTREGA_STATUS_LABEL } from "@/enums/entrega-status.enum";
 import { INSCRICAO_COLUNA, INSCRICAO_COLUNA_LABEL, type InscricaoColuna } from "@/enums/exportacao.enum";
 import { INSCRICAO_STATUS_LABEL } from "@/enums/inscricao-status.enum";
@@ -6,6 +7,7 @@ import { SITUACAO_PARTICIPACAO_LABEL } from "@/enums/situacao-participacao.enum"
 import { formatDay, formatKmValue, formatMoney, formatPhone } from "@/lib/utils/format";
 import { filtroInscricoesSchema } from "@/lib/validations/contract/admin-inscricao.schema";
 import { exportacaoRequestSchema } from "@/lib/validations/contract/exportacao.schema";
+import { filtroPedidosSchema } from "@/lib/validations/contract/loja.schema";
 import { filtroEntregasSchema } from "@/lib/validations/contract/resultado.schema";
 import type { ExportacaoRequest } from "@/types/exportacao.interface";
 import type { MockInscricao } from "../entities.interface";
@@ -14,7 +16,7 @@ import { desafioById, isActive, participanteById, progressOf, runsOf, situationO
 import { store } from "../store";
 import { filterInscricoes } from "./inscricoes";
 import { listEntregas } from "./resultados";
-import { payments } from "./vendas";
+import { listPedidos, payments } from "./vendas";
 
 type Table = string[][];
 
@@ -64,10 +66,23 @@ function buildTable(request: ExportacaoRequest): Table {
     case "entregas": {
       const { items } = listEntregas({ ...parseFilter(filtroEntregasSchema, filtros), desafioId: request.desafioId });
       return [
-        ["Cidade", "UF", "Nome", "Meta (km)", "Realizado (km)", "Situação", "Entrega"],
-        ...items.map((item) => [item.cidade, item.uf, item.participanteNome, formatKmValue(item.metaMetros), formatKmValue(item.distanciaMetros), SITUACAO_PARTICIPACAO_LABEL[item.situacao], ENTREGA_STATUS_LABEL[item.status]]),
+        ["Cidade", "UF", "Nome", "Desafio", "Meta (km)", "Realizado (km)", "Situação", "Entrega"],
+        ...items.map((item) => [item.cidade, item.uf, item.participanteNome, item.desafioNome, formatKmValue(item.metaMetros), formatKmValue(item.distanciaMetros), SITUACAO_PARTICIPACAO_LABEL[item.situacao], ENTREGA_STATUS_LABEL[item.status]]),
       ];
     }
+    case "pedidos":
+      return [
+        ["Pedido", "Data", "Nome", "Cidade", "Itens", "Valor", "Etapa"],
+        ...listPedidos(parseFilter(filtroPedidosSchema, filtros)).items.map((item) => [
+          item.codigo,
+          formatDay(item.data),
+          item.participanteNome,
+          item.cidade,
+          item.itens.map(({ nome, quantidade }) => `${quantidade} x ${nome}`).join(", "),
+          formatMoney(item.totalCentavos),
+          PEDIDO_STATUS_LABEL[item.status],
+        ]),
+      ];
     case "faturamento": {
       const mes = typeof filtros.mes === "string" ? filtros.mes : "";
       return [

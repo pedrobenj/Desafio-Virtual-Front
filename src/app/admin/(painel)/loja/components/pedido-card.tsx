@@ -40,7 +40,7 @@ export function PedidoCard({ pedido }: PedidoCardProps) {
           <p className="text-muted">
             {pedido.codigo}, {formatDay(pedido.data)}
             <br />
-            {pedido.cidade}
+            {[pedido.cidade, pedido.uf].filter(Boolean).join(", ")}
           </p>
         </div>
         <strong className="flex-none text-lg tabular-nums">{formatMoney(pedido.totalCentavos)}</strong>

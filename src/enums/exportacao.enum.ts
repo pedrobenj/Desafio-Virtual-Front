@@ -4,6 +4,7 @@ export const EXPORTACAO_TIPO = [
   "registros",
   "entregas",
   "faturamento",
+  "pedidos",
 ] as const;
 export type ExportacaoTipo = (typeof EXPORTACAO_TIPO)[number];
 export const EXPORTACAO_FORMATO = ["xlsx", "csv", "pdf"] as const;

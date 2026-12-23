@@ -12,12 +12,16 @@ const TABS = [
 ] as const;
 
 export function RelatoriosView() {
-  const { tab, setTab } = useRelatorioStore();
+  const { tab, setTab, allDesafios, setAllDesafios } = useRelatorioStore();
   return (
     <>
       <Segmented label="Relatórios" options={TABS} value={tab} onChange={setTab} />
-      <DesafioScope>
-        {(desafio) => (tab === "exportacoes" ? <ExportCards desafioId={desafio.id} /> : <EntregasReport key={desafio.id} desafioId={desafio.id} />)}
+      <DesafioScope allOption={tab === "entregas" ? { isActive: allDesafios, onChange: setAllDesafios } : undefined}>
+        {(desafio) => {
+          if (tab === "exportacoes") return <ExportCards desafioId={desafio.id} />;
+          const desafioId = allDesafios ? undefined : desafio.id;
+          return <EntregasReport key={desafioId ?? "todos"} desafioId={desafioId} />;
+        }}
       </DesafioScope>
     </>
   );

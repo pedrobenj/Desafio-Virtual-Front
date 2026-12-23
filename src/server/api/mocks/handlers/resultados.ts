@@ -9,6 +9,7 @@ import {
   mudarStatusEntregaRequestSchema,
   publicarPremiacaoRequestSchema,
 } from "@/lib/validations/contract/resultado.schema";
+import { regiaoOf } from "@/lib/utils/uf";
 import type { Modalidade } from "@/enums/modalidade.enum";
 import type { Entrega, FiltroEntregas } from "@/types/resultado.interface";
 import { mockInstant } from "../clock";
@@ -68,6 +69,7 @@ function toEntrega(inscricao: MockInscricao): Entrega {
   const [cidade = "", uf = ""] = person.cidade.split(", ");
   return {
     inscricaoId: inscricao.id,
+    desafioNome: desafioById(inscricao.desafioId).nome,
     participanteNome: person.nome,
     cidade,
     uf,
@@ -92,11 +94,11 @@ export function listEntregas(filter: FiltroEntregas) {
         (!filter.desafioId || item.desafioId === filter.desafioId) &&
         item.status !== "aguardando_pagamento",
     )
-    .map(toEntrega);
+    .map(toEntrega)
+    .filter((item) => (!filter.regiao || regiaoOf(item.uf) === filter.regiao) && (!filter.uf || item.uf === filter.uf));
   const items = base
     .filter(
       (item) =>
-        (!filter.uf || item.uf === filter.uf) &&
         (!filter.cidade || item.cidade === filter.cidade) &&
         (!filter.metaMetros || item.metaMetros === filter.metaMetros) &&
         (!filter.situacao || item.situacao === filter.situacao) &&
@@ -202,7 +204,6 @@ export const resultadosRoutes = [
     return {
       ...paginate(items, filter.cursor, 50),
       cidades: unique(base.map((item) => item.cidade)),
-      ufs: unique(base.map((item) => item.uf)),
       resumo: {
         participantes: items.length,
         cidades: unique(items.map((item) => item.cidade)).length,

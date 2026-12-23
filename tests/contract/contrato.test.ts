@@ -85,7 +85,7 @@ describe("respostas de leitura seguem o schema", () => {
     "compras de combos": () => vendas.listComprasCombo(null),
     faturamento: () => vendas.getFaturamento(null),
     produtos: vendas.listProdutos,
-    pedidos: () => vendas.listPedidos(null),
+    pedidos: () => vendas.listPedidos({}),
     públicos: () => comunicacao.listPublicos(id()),
     notificações: comunicacao.listNotificacoes,
     automáticas: comunicacao.listAutomaticas,
