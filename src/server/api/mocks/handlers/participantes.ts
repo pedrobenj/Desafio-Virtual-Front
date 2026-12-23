@@ -16,7 +16,7 @@ import { store } from "../store";
 const inscricoesOf = (participanteId: string) =>
   store().inscricoes.filter((item) => item.participanteId === participanteId);
 
-function pendingReviews(): Conferencia[] {
+export function pendingReviews(): Conferencia[] {
   const db = store();
   const items: Conferencia[] = [];
   const add = (tipo: ConferenciaTipo, person: MockParticipante, atual: string, sugestao: string | null) => {

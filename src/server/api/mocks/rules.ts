@@ -4,7 +4,7 @@ import type { Modalidade } from "@/enums/modalidade.enum";
 import type { SituacaoParticipacao } from "@/enums/situacao-participacao.enum";
 import type { MarcoPercentual, Progresso } from "@/types/painel.interface";
 import { addDays, daysBetween, maxDay, minDay, mockInstant, MOCK_TODAY } from "./clock";
-import type { MockDesafio, MockInscricao, MockParticipante, MockRegistro } from "./entities.interface";
+import type { MockDesafio, MockInscricao, MockParticipante, MockProduto, MockRegistro } from "./entities.interface";
 import { notFound, ruleError } from "./http";
 import { store } from "./store";
 
@@ -158,6 +158,21 @@ export function medalStock(desafio: MockDesafio) {
   const balance = desafio.medalha.produzidas - reservadas;
   return { reservadas, livres: Math.max(0, balance), faltam: Math.max(0, -balance) };
 }
+
+/** Prazo que faz um pagamento virar pendência do dia. */
+export const DIAS_PAGAMENTO_PARADO = 2;
+const FATIA_LIVRE_MINIMA = 0.1;
+const UNIDADES_MINIMAS = 5;
+
+export const isUnpaidFor = (data: string, dias: number) => data <= addDays(MOCK_TODAY, -dias);
+
+/** Desafio encerrado não reserva mais medalha: só preocupa se faltar. */
+export function isMedalLow(desafio: MockDesafio): boolean {
+  const { livres, faltam } = medalStock(desafio);
+  return faltam > 0 || (desafioStatus(desafio) !== "finalizado" && livres <= desafio.medalha.produzidas * FATIA_LIVRE_MINIMA);
+}
+
+export const isProductLow = (produto: MockProduto) => produto.ativo && produto.estoque <= UNIDADES_MINIMAS;
 
 /** Público vê só primeiro nome e inicial do sobrenome. */
 export function publicName(name: string): string {

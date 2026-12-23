@@ -2,6 +2,7 @@
 
 import { FilterSelect } from "@/components/admin/filter-select";
 import { PlaceFilter } from "@/components/admin/place-filter";
+import { UnpaidFilter } from "@/components/admin/unpaid-filter";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -38,6 +39,7 @@ export function PedidoFilterDialog({ open, onOpenChange, cidades, produtos, tota
           {(control) => <Input {...control} type="date" min={filter.de} value={filter.ate ?? ""} onChange={(event) => patch({ ate: event.target.value || undefined })} />}
         </Field>
       </div>
+      <UnpaidFilter value={filter.semPagarDias} onChange={(semPagarDias) => patch({ semPagarDias, status: semPagarDias ? "aguardando" : filter.status })} />
       <Button block onClick={() => onOpenChange(false)}>
         {total === undefined ? "Ver pedidos" : `Ver ${pluralize(total, "pedido", "pedidos")}`}
       </Button>

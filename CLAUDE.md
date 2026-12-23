@@ -178,7 +178,7 @@ Transição sempre com `UPDATE … WHERE status = <esperado> RETURNING`, com his
 
 | Grupo | Telas |
 |---|---|
-| Dia a dia | Dashboard por desafio, Inscrições, Registrar km |
+| Dia a dia | Início (Para fazer hoje e dashboard por desafio), Inscrições, Registrar km |
 | Cadastros | Desafios, Configurar desafio, Participantes, Conferência de cadastros, Patrocinadores |
 | Resultados | Relatórios, Ranking, Premiação final, Sorteio |
 | Vendas | Medalhas, Combos, Compras de combos, Faturamento, Loja |

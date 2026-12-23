@@ -35,7 +35,7 @@ export function InscricoesView() {
   const [isFilterOpen, setIsFilterOpen] = useState(false);
   const [isExportOpen, setIsExportOpen] = useState(false);
   const [selected, setSelected] = useState<InscricaoAdmin | null>(null);
-  const activeFilters = [filter.desafioId, filter.metaMetros, filter.de, filter.ate].filter(Boolean).length;
+  const activeFilters = [filter.desafioId, filter.metaMetros, filter.de, filter.ate, filter.semPagarDias].filter(Boolean).length;
   const resumo = query.data?.resumo;
   return (
     <>
@@ -50,7 +50,7 @@ export function InscricoesView() {
         label="Status"
         options={STATUS_CHIPS}
         isSelected={(value) => value === (filter.status ?? null)}
-        onSelect={(value) => patch({ status: value ?? undefined })}
+        onSelect={(value) => patch({ status: value ?? undefined, semPagarDias: undefined })}
       />
       <div className="grid grid-cols-2 gap-2.5 md:max-w-md">
         <Button variant="outline" size="md" onClick={() => setIsFilterOpen(true)}>

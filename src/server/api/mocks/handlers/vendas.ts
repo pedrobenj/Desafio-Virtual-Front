@@ -12,9 +12,9 @@ import {
 import { PEDIDO_FLOW } from "@/enums/pedido-status.enum";
 import { regiaoOf } from "@/lib/utils/uf";
 import type { FiltroPedidos } from "@/types/loja.interface";
-import type { MockCombo, MockCompraCombo, MockDesafio, MockPedido } from "../entities.interface";
+import type { MockCombo, MockCompraCombo, MockDesafio, MockPedido, MockProduto } from "../entities.interface";
 import { all, conflict, notFound, paginate, parseQuery, route, ruleError } from "../http";
-import { desafioById, findOrThrow, holdsSeat, medalStock, participanteById } from "../rules";
+import { desafioById, findOrThrow, holdsSeat, isMedalLow, isProductLow, isUnpaidFor, medalStock, participanteById } from "../rules";
 import { nextId, publicCode, store } from "../store";
 import { takeStock } from "./publico";
 
@@ -24,7 +24,10 @@ const toMedalha = (desafio: MockDesafio) => ({
   ilustracao: desafio.ilustracao,
   ...desafio.medalha,
   ...medalStock(desafio),
+  estoqueBaixo: isMedalLow(desafio),
 });
+
+const toProduto = (produto: MockProduto) => ({ ...produto, estoqueBaixo: isProductLow(produto) });
 
 const separatePrice = (desafioIds: string[]) =>
   desafioIds.reduce((sum, id) => sum + desafioById(id).precoCentavos, 0);
@@ -140,7 +143,9 @@ export function listPedidos(filter: FiltroPedidos) {
       (!filter.ate || item.data <= filter.ate) &&
       (!filter.regiao || regiaoOf(placeOf(item).uf) === filter.regiao),
   );
-  const matchesStatus = (item: MockPedido) => !filter.status || item.status === filter.status;
+  const matchesStatus = (item: MockPedido) =>
+    (!filter.status || item.status === filter.status) &&
+    (!filter.semPagarDias || (item.status === "aguardando" && isUnpaidFor(item.data, filter.semPagarDias)));
   const inState = inScope.filter((item) => !filter.uf || placeOf(item).uf === filter.uf);
   const inPlace = inState.filter((item) => !filter.cidade || placeOf(item).cidade === filter.cidade);
   return { inScope: inScope.filter(matchesStatus), inState, inPlace, items: inPlace.filter(matchesStatus) };
@@ -274,17 +279,17 @@ export const vendasRoutes = [
     };
   }),
 
-  route("GET /admin/produtos", { auth: "admin" }, () => all(store().produtos)),
+  route("GET /admin/produtos", { auth: "admin" }, () => all(store().produtos.map(toProduto))),
   route("POST /admin/produtos", { auth: "admin", body: salvarProdutoRequestSchema, status: 201 }, ({ body }) => {
     assertProductStock(body);
     const produto = { id: nextId("pro"), ilustracao: "caixa" as const, ...body };
     store().produtos.push(produto);
-    return produto;
+    return toProduto(produto);
   }),
   route("PUT /admin/produtos/:id", { auth: "admin", body: salvarProdutoRequestSchema }, ({ params, body }) => {
     const produto = findOrThrow(store().produtos, params.id!, "Produto");
     assertProductStock(body);
-    return Object.assign(produto, body);
+    return toProduto(Object.assign(produto, body));
   }),
   route("GET /admin/pedidos", { auth: "admin" }, ({ query }) => {
     const filter = parseQuery(filtroPedidosSchema, query);
@@ -297,8 +302,7 @@ export const vendasRoutes = [
       produtos: [...sold].map(([id, nome]) => ({ id, nome })).sort((a, b) => a.nome.localeCompare(b.nome, "pt-BR")),
       resumo: summarizeOrders(filter),
     };
-  }
-  ),
+  }),
   route(
     "PATCH /admin/pedidos/:id/status",
     { auth: "admin", body: mudarStatusPedidoRequestSchema },

@@ -54,6 +54,7 @@ export const filtroInscricoesSchema = z.strictObject({
   de: diaSchema.optional(),
   ate: diaSchema.optional(),
   ativas: z.stringbool().or(z.boolean()).optional(),
+  semPagarDias: z.coerce.number().int().min(1).max(365).optional(),
   cursor: z.string().optional(),
   limite: z.coerce.number().int().min(1).max(100).optional(),
 });

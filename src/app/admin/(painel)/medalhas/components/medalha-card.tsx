@@ -16,17 +16,13 @@ import { queryKeys } from "@/lib/utils/query-keys";
 import type { Medalha } from "@/types/venda.interface";
 import { MedalhaDialog } from "./medalha-dialog";
 
-/** Abaixo desta fatia livre, o estoque chama atenção uma vez. */
-const LOW_STOCK = 0.1;
-
 interface MedalhaCardProps {
   medalha: Medalha;
 }
 
 export function MedalhaCard({ medalha }: MedalhaCardProps) {
   const [isEditing, setIsEditing] = useState(false);
-  const { desafioId, nome, produzidas, reservadas, livres, faltam } = medalha;
-  const isLow = faltam > 0 || livres <= produzidas * LOW_STOCK;
+  const { desafioId, nome, produzidas, reservadas, livres, faltam, estoqueBaixo: isLow } = medalha;
   const toggle = useActionMutation((vendaAvulsa: boolean) => updateMedalhaAction(desafioId, { vendaAvulsa }), {
     invalidate: queryKeys.admin.all,
     successMessage: (data) => (data.vendaAvulsa ? "Medalha à venda na loja." : "Medalha fora da loja."),

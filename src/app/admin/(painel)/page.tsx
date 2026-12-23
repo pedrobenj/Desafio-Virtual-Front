@@ -1,5 +1,5 @@
-import { DashboardView } from "./components/dashboard-view";
+import { InicioView } from "./components/inicio-view";
 
-export default function DashboardPage() {
-  return <DashboardView />;
+export default function InicioPage() {
+  return <InicioView />;
 }

@@ -11,7 +11,7 @@ export const ADMIN_GROUPS: { label: string; areas: AdminArea[] }[] = [
   {
     label: "Dia a dia",
     areas: [
-      { href: "/admin", label: "Início", title: "Dashboard" },
+      { href: "/admin", label: "Início" },
       { href: "/admin/inscricoes", label: "Inscrições" },
       { href: "/admin/registrar-km", label: "Registrar km" },
     ],

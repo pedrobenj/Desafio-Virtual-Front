@@ -50,6 +50,7 @@ export const produtoAdminSchema = z.object({
   ilustracao: z.enum(ILUSTRACAO_PRODUTO),
   precoCentavos: centavosSchema,
   estoque: z.number().int().nonnegative(),
+  estoqueBaixo: z.boolean(),
   ativo: z.boolean(),
 });
 export const produtosAdminSchema = listaSchema(produtoAdminSchema);
@@ -91,6 +92,7 @@ export const filtroPedidosSchema = z.strictObject({
   produtoId: idSchema.optional(),
   de: diaSchema.optional(),
   ate: diaSchema.optional(),
+  semPagarDias: z.coerce.number().int().min(1).max(365).optional(),
   cursor: z.string().optional(),
 });
 

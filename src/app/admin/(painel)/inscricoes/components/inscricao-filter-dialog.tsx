@@ -1,5 +1,6 @@
 "use client";
 
+import { UnpaidFilter } from "@/components/admin/unpaid-filter";
 import { Button } from "@/components/ui/button";
 import { Field } from "@/components/ui/field";
 import { Input } from "@/components/ui/input";
@@ -55,6 +56,10 @@ export function InscricaoFilterDialog({ open, onOpenChange, total }: InscricaoFi
           )}
         </Field>
       </div>
+      <UnpaidFilter
+        value={filter.semPagarDias}
+        onChange={(semPagarDias) => patch({ semPagarDias, status: semPagarDias ? "aguardando_pagamento" : filter.status })}
+      />
       <Button block onClick={() => onOpenChange(false)}>
         {total === undefined ? "Ver inscrições" : `Ver ${pluralize(total, "inscrição", "inscrições")}`}
       </Button>

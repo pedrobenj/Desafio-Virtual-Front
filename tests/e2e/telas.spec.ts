@@ -32,7 +32,9 @@ test("telas do admin cabem na largura e não dão erro", async ({ page }) => {
   const errors = collectErrors(page);
   await expectHealthy(page, "/admin/login", "Entrar no painel");
   await login(page);
-  await expectHealthy(page, "/admin", "Km por dia");
+  await expectHealthy(page, "/admin", "Inscrições sem pagar");
+  await page.getByRole("button", { name: "Desafio", exact: true }).click();
+  await expect(page.locator("main").getByText("Km por dia").first()).toBeVisible();
   await expectHealthy(page, "/admin/inscricoes", /\(85\) 95550-/);
   await expectHealthy(page, "/admin/registrar-km", "Buscar participante");
   await expectHealthy(page, "/admin/desafios", "Desafio Cidade Noturna");

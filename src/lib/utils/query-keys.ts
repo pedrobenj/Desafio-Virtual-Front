@@ -14,6 +14,7 @@ export const queryKeys = {
     ["ranking-publico", slug, filtro] as const,
   admin: {
     all: ["admin"] as const,
+    pendencias: ["admin", "pendencias"] as const,
     desafios: ["admin", "desafios"] as const,
     dashboard: (desafioId: string) => ["admin", "dashboard", desafioId] as const,
     inscricoes: (filtro: FiltroInscricoes) => ["admin", "inscricoes", filtro] as const,

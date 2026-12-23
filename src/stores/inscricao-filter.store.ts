@@ -1,7 +1,7 @@
 import { create } from "zustand";
 import type { FiltroInscricoes } from "@/types/admin-inscricao.interface";
 
-export type InscricaoFilter = Pick<FiltroInscricoes, "status" | "desafioId" | "metaMetros" | "de" | "ate">;
+export type InscricaoFilter = Pick<FiltroInscricoes, "status" | "desafioId" | "metaMetros" | "de" | "ate" | "semPagarDias">;
 
 interface InscricaoFilterState {
   busca: string;

@@ -13,6 +13,7 @@ export const medalhaSchema = z.object({
   reservadas: z.number().int().nonnegative(),
   livres: z.number().int().nonnegative(),
   faltam: z.number().int().nonnegative(),
+  estoqueBaixo: z.boolean(),
   precoCentavos: centavosSchema,
   vendaAvulsa: z.boolean(),
 });

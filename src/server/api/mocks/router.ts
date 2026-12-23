@@ -10,6 +10,7 @@ import { inscricoesRoutes } from "./handlers/inscricoes";
 import { painelRoutes } from "./handlers/painel";
 import { participantesRoutes } from "./handlers/participantes";
 import { patrocinadoresRoutes } from "./handlers/patrocinadores";
+import { pendenciasRoutes } from "./handlers/pendencias";
 import { publicoRoutes, simulacaoRoutes } from "./handlers/publico";
 import { resultadosRoutes } from "./handlers/resultados";
 import { vendasRoutes } from "./handlers/vendas";
@@ -30,6 +31,7 @@ export const contractRoutes: MockRoute[] = [
   ...comunicacaoRoutes,
   ...exportacoesRoutes,
   ...patrocinadoresRoutes,
+  ...pendenciasRoutes,
 ];
 const routes = [...contractRoutes, ...simulacaoRoutes, ...simulacaoComboRoutes];
 

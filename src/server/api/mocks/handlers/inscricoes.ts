@@ -12,10 +12,12 @@ import { toInscricaoAdmin } from "../presenters";
 import {
   assertRun,
   desafioById,
+  desafioStatus,
   fireMilestones,
   holdsSeat,
   inscricaoById,
   isActive,
+  isUnpaidFor,
   participanteById,
   runsOf,
 } from "../rules";
@@ -34,6 +36,11 @@ export function filterInscricoes(filter: FiltroInscricoes) {
     if (filter.de && item.data < filter.de) return false;
     if (filter.ate && item.data > filter.ate) return false;
     if (filter.ativas && !isActive(item)) return false;
+    if (filter.semPagarDias) {
+      if (item.status !== "aguardando_pagamento" || !isUnpaidFor(item.data, filter.semPagarDias)) return false;
+      // Não há o que cobrar de um desafio que já acabou.
+      if (desafioStatus(desafioById(item.desafioId)) === "finalizado") return false;
+    }
     if (!term) return true;
     const person = participanteById(item.participanteId);
     return (

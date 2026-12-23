@@ -33,7 +33,7 @@ export function PedidosTab() {
   const toggleDialog = (name: "filter" | "export") => (open: boolean) => setDialog(open ? name : null);
   return (
     <>
-      <ChipGroup<PedidoStatus | null> label="Etapa" options={STATUS_CHIPS} isSelected={(value) => value === (status ?? null)} onSelect={(value) => patch({ status: value ?? undefined })} />
+      <ChipGroup<PedidoStatus | null> label="Etapa" options={STATUS_CHIPS} isSelected={(value) => value === (status ?? null)} onSelect={(value) => patch({ status: value ?? undefined, semPagarDias: undefined })} />
       <div className="grid grid-cols-2 gap-2.5 md:max-w-md">
         <Button variant="outline" size="md" onClick={() => setDialog("filter")}>
           <SlidersHorizontal aria-hidden="true" /> Filtros{activeFilters > 0 && ` (${activeFilters})`}

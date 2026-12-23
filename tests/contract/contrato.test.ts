@@ -3,6 +3,7 @@ import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as cadastros from "@/server/api/endpoints/admin-cadastros";
 import * as comunicacao from "@/server/api/endpoints/admin-comunicacao";
 import * as patrocinadores from "@/server/api/endpoints/admin-patrocinadores";
+import * as pendencias from "@/server/api/endpoints/admin-pendencias";
 import * as resultados from "@/server/api/endpoints/admin-resultados";
 import * as vendas from "@/server/api/endpoints/admin-vendas";
 import * as painel from "@/server/api/endpoints/painel";
@@ -70,6 +71,7 @@ describe("respostas de leitura seguem o schema", () => {
     painel: painel.getPainel,
     "painel da inscrição": () => painel.getPainelDetalhe(demoPerson().inscricao.codigo),
     "desafios do admin": cadastros.listDesafiosAdmin,
+    pendências: pendencias.listPendencias,
     dashboard: () => cadastros.getDashboard(id()),
     inscrições: () => cadastros.listInscricoes({}),
     participantes: () => cadastros.listParticipantes({}),
