@@ -8,6 +8,8 @@ Mude o original e copie para cá. Um teste acusa quando ficam diferentes.
 
 ## Rodar
 
+Precisa do Node 26. Com o nvm, `nvm use` lê a versão de `.nvmrc`.
+
 ```bash
 cp .env.example .env.local
 npm install
