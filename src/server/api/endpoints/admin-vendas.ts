@@ -18,6 +18,7 @@ import {
 import type { FiltroPedidos, MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
 import type {
   EditarMedalhaRequest,
+  FiltroComprasCombo,
   MudarStatusCompraRequest,
   SalvarComboRequest,
 } from "@/types/venda.interface";
@@ -37,8 +38,8 @@ export const updateCombo = (id: string, body: SalvarComboRequest) =>
 export const deleteCombo = (id: string) =>
   adminRequest({ method: "DELETE", path: `/admin/combos/${segment(id)}`, schema: semConteudoSchema });
 
-export const listComprasCombo = (status: string | null) =>
-  adminRequest({ path: "/admin/compras-combos", query: { status }, schema: comprasComboSchema });
+export const listComprasCombo = (query: FiltroComprasCombo) =>
+  adminRequest({ path: "/admin/compras-combos", query, schema: comprasComboSchema });
 export const changeCompraComboStatus = (id: string, body: MudarStatusCompraRequest) =>
   adminRequest({ method: "PATCH", path: `/admin/compras-combos/${segment(id)}/status`, body, schema: compraComboSchema });
 

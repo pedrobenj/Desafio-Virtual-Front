@@ -2,7 +2,6 @@
 
 import { updateTag } from "next/cache";
 import { z } from "zod";
-import { COMPRA_COMBO_STATUS, type CompraComboStatus } from "@/enums/compra-combo-status.enum";
 import {
   filtroPedidosSchema,
   mudarStatusPedidoRequestSchema,
@@ -10,6 +9,7 @@ import {
 } from "@/lib/validations/contract/loja.schema";
 import {
   editarMedalhaRequestSchema,
+  filtroComprasComboSchema,
   mudarStatusCompraRequestSchema,
   salvarComboRequestSchema,
 } from "@/lib/validations/contract/venda.schema";
@@ -19,6 +19,7 @@ import { COMBOS_TAG } from "@/server/api/endpoints/publico";
 import type { FiltroPedidos, MudarStatusPedidoRequest, SalvarProdutoRequest } from "@/types/loja.interface";
 import type {
   EditarMedalhaRequest,
+  FiltroComprasCombo,
   MudarStatusCompraRequest,
   SalvarComboRequest,
 } from "@/types/venda.interface";
@@ -52,8 +53,8 @@ export async function deleteComboAction(id: string) {
   });
 }
 
-export async function fetchComprasComboAction(status: CompraComboStatus | null) {
-  return respondAsAdmin(() => api.listComprasCombo(parseInput(z.enum(COMPRA_COMBO_STATUS).nullable(), status)));
+export async function fetchComprasComboAction(filtro: FiltroComprasCombo) {
+  return respondAsAdmin(() => api.listComprasCombo(parseInput(filtroComprasComboSchema, filtro)));
 }
 
 export async function changeCompraComboStatusAction(id: string, input: MudarStatusCompraRequest) {

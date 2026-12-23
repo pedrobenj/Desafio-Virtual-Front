@@ -112,11 +112,12 @@ Vale para o backend, o front e o mock. **Mudou aqui, muda nos três no mesmo PR.
 | `POST` | `/admin/inscricoes/:id/registros` | `admin` | Lança km. `motivo` obrigatório; o autor vem da sessão |
 | `DELETE` | `/admin/registros/:id` | `admin` | Desfaz um lançamento |
 
-Regras de `/admin/pendencias`: vêm sempre os sete tipos, nesta ordem, mesmo com `quantidade` 0. Cada número é igual ao total da lista com o filtro indicado.
+Regras de `/admin/pendencias`: vêm sempre os oito tipos, nesta ordem, mesmo com `quantidade` 0. Cada número é igual ao total da lista com o filtro indicado.
 
 | `tipo` | O que conta |
 |---|---|
 | `inscricoes_sem_pagar` | Inscrições com `semPagarDias=2`. `valorCentavos` soma o que falta receber |
+| `combos_sem_pagar` | Compras de combos com `semPagarDias=2`. Também traz `valorCentavos` |
 | `pedidos_sem_pagar` | Pedidos da loja com `semPagarDias=2`. Também traz `valorCentavos` |
 | `pedidos_para_separar` | Pedidos com `status=pago` |
 | `medalhas_para_enviar` | Entregas com `situacao=concluido` e `status=pendente` |
@@ -124,7 +125,7 @@ Regras de `/admin/pendencias`: vêm sempre os sete tipos, nesta ordem, mesmo com
 | `medalhas_acabando` | Medalhas com `estoqueBaixo`: faltam medalhas, ou o desafio não terminou e restam livres até 10% das produzidas |
 | `produtos_acabando` | Produtos com `estoqueBaixo`: à venda, com 5 unidades ou menos |
 
-`semPagarDias` traz só o que aguarda pagamento há pelo menos esse número de dias. Inscrição de desafio finalizado fica de fora.
+`semPagarDias` traz só o que aguarda pagamento há pelo menos esse número de dias. Inscrição de desafio finalizado fica de fora, assim como combo com algum desafio finalizado.
 
 ## Admin: participantes
 
@@ -162,7 +163,7 @@ Sem `metaMetros` e `modalidade`, ranking e premiação abrem na categoria com ma
 | `POST` | `/admin/combos` | `admin` | Cria. `422 COMBO_SEM_DESCONTO` |
 | `PUT` | `/admin/combos/:id` | `admin` | Edita, pausa ou ativa |
 | `DELETE` | `/admin/combos/:id` | `admin` | Exclui. As compras feitas continuam valendo |
-| `GET` | `/admin/compras-combos` | `admin` | Filtro: `status` |
+| `GET` | `/admin/compras-combos` | `admin` | Filtros: `status`, `semPagarDias` |
 | `PATCH` | `/admin/compras-combos/:id/status` | `admin` | `pago` cria todas as inscrições na mesma transação |
 | `GET` | `/admin/faturamento` | `admin` | Filtro: `mes` (`YYYY-MM`) |
 | `GET` | `/admin/produtos` | `admin` | Produtos da loja |

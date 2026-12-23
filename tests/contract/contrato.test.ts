@@ -84,7 +84,7 @@ describe("respostas de leitura seguem o schema", () => {
     "patrocinadores do admin": patrocinadores.listPatrocinadoresAdmin,
     medalhas: vendas.listMedalhas,
     combos: vendas.listCombos,
-    "compras de combos": () => vendas.listComprasCombo(null),
+    "compras de combos": () => vendas.listComprasCombo({}),
     faturamento: () => vendas.getFaturamento(null),
     produtos: vendas.listProdutos,
     pedidos: () => vendas.listPedidos({}),

@@ -269,7 +269,7 @@ export function createSeed(): MockStore {
   ];
   const purchases: [number, 0 | 1, MockStore["comprasCombo"][number]["status"], string][] = [
     [25, 1, "aguardando_pagamento", "2026-12-22"],
-    [41, 0, "aguardando_pagamento", "2026-12-21"],
+    [41, 0, "aguardando_pagamento", "2026-12-20"],
     [11, 0, "pago", "2026-12-20"],
     [30, 0, "pago", "2026-12-18"],
     [22, 0, "pago", "2026-12-15"],

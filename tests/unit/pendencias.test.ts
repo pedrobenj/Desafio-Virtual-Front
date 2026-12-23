@@ -18,6 +18,7 @@ describe("pendências do dia", () => {
 
   it.each<[PendenciaTipo, string, (json: never) => number]>([
     ["inscricoes_sem_pagar", "inscricoes?status=aguardando_pagamento&semPagarDias=2", (json: { resumo: { listadas: number } }) => json.resumo.listadas],
+    ["combos_sem_pagar", "compras-combos?status=aguardando_pagamento&semPagarDias=2", (json: { resumo: { compras: number } }) => json.resumo.compras],
     ["pedidos_sem_pagar", "pedidos?status=aguardando&semPagarDias=2", (json: { resumo: { pedidos: number } }) => json.resumo.pedidos],
     ["pedidos_para_separar", "pedidos?status=pago", (json: { resumo: { pedidos: number } }) => json.resumo.pedidos],
     ["medalhas_para_enviar", "entregas?situacao=concluido&status=pendente", (json: { resumo: { participantes: number } }) => json.resumo.participantes],
@@ -44,6 +45,14 @@ describe("pendências do dia", () => {
     const old = store().inscricoes.find((item) => item.desafioId === "des_serra")!;
     old.status = "aguardando_pagamento";
     expect((await pendencia("inscricoes_sem_pagar")).quantidade).toBe(0);
+  });
+
+  it("combo com desafio encerrado sai da cobrança", async () => {
+    const before = await pendencia("combos_sem_pagar");
+    const compra = store().comprasCombo.find((item) => item.status === "aguardando_pagamento" && item.data <= "2026-12-20")!;
+    expect(before.valorCentavos).toBe(compra.valorCentavos);
+    compra.desafioIds = ["des_serra", "des_cores"];
+    expect((await pendencia("combos_sem_pagar")).quantidade).toBe(before.quantidade - 1);
   });
 
   it("produto que zerou à venda conta; fora da loja, não", async () => {

@@ -60,6 +60,10 @@ export const compraComboSchema = z.object({
 export const comprasComboSchema = listaSchema(compraComboSchema).extend({
   resumo: z.object({ compras: z.number().int(), recebidoCentavos: centavosSchema }),
 });
+export const filtroComprasComboSchema = z.strictObject({
+  status: z.enum(COMPRA_COMBO_STATUS).optional(),
+  semPagarDias: z.coerce.number().int().min(1).max(365).optional(),
+});
 export const mudarStatusCompraRequestSchema = z.strictObject({
   status: z.enum(COMPRA_COMBO_STATUS),
   statusEsperado: z.enum(COMPRA_COMBO_STATUS),

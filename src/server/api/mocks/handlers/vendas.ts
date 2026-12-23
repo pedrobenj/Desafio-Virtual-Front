@@ -6,15 +6,17 @@ import {
 } from "@/lib/validations/contract/loja.schema";
 import {
   editarMedalhaRequestSchema,
+  filtroComprasComboSchema,
   mudarStatusCompraRequestSchema,
   salvarComboRequestSchema,
 } from "@/lib/validations/contract/venda.schema";
 import { PEDIDO_FLOW } from "@/enums/pedido-status.enum";
 import { regiaoOf } from "@/lib/utils/uf";
 import type { FiltroPedidos } from "@/types/loja.interface";
+import type { FiltroComprasCombo } from "@/types/venda.interface";
 import type { MockCombo, MockCompraCombo, MockDesafio, MockPedido, MockProduto } from "../entities.interface";
 import { all, conflict, notFound, paginate, parseQuery, route, ruleError } from "../http";
-import { desafioById, findOrThrow, holdsSeat, isMedalLow, isProductLow, isUnpaidFor, medalStock, participanteById } from "../rules";
+import { desafioById, desafioStatus, findOrThrow, holdsSeat, isMedalLow, isProductLow, isUnpaidFor, medalStock, participanteById } from "../rules";
 import { nextId, publicCode, store } from "../store";
 import { takeStock } from "./publico";
 
@@ -172,6 +174,16 @@ function summarizeOrders(filter: FiltroPedidos) {
   };
 }
 
+export function listComprasCombo({ status, semPagarDias }: FiltroComprasCombo) {
+  return store().comprasCombo.filter((item) => {
+    if (status && item.status !== status) return false;
+    if (!semPagarDias) return true;
+    const isWaiting = item.status === "aguardando_pagamento" && isUnpaidFor(item.data, semPagarDias);
+    // Com um desafio já encerrado, o combo não pode mais ser entregue inteiro.
+    return isWaiting && item.desafioIds.every((id) => desafioStatus(desafioById(id)) !== "finalizado");
+  });
+}
+
 export const vendasRoutes = [
   route("GET /admin/medalhas", { auth: "admin" }, () => {
     const items = store().desafios.map(toMedalha);
@@ -219,7 +231,7 @@ export const vendasRoutes = [
   }),
 
   route("GET /admin/compras-combos", { auth: "admin" }, ({ query }) => {
-    const items = store().comprasCombo.filter((item) => !query.status || item.status === query.status);
+    const items = listComprasCombo(parseQuery(filtroComprasComboSchema, query));
     return {
       ...all(items.map(toCompra)),
       resumo: {

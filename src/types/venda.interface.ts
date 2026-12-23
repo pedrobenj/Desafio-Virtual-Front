@@ -4,6 +4,7 @@ import type {
   compraComboSchema,
   editarMedalhaRequestSchema,
   faturamentoSchema,
+  filtroComprasComboSchema,
   medalhaSchema,
   mudarStatusCompraRequestSchema,
   salvarComboRequestSchema,
@@ -14,5 +15,6 @@ export type EditarMedalhaRequest = z.infer<typeof editarMedalhaRequestSchema>;
 export type Combo = z.infer<typeof comboSchema>;
 export type SalvarComboRequest = z.infer<typeof salvarComboRequestSchema>;
 export type CompraCombo = z.infer<typeof compraComboSchema>;
+export type FiltroComprasCombo = z.infer<typeof filtroComprasComboSchema>;
 export type MudarStatusCompraRequest = z.infer<typeof mudarStatusCompraRequestSchema>;
 export type Faturamento = z.infer<typeof faturamentoSchema>;

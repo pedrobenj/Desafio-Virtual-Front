@@ -7,7 +7,7 @@ import { store } from "../store";
 import { filterInscricoes } from "./inscricoes";
 import { pendingReviews } from "./participantes";
 import { listEntregas } from "./resultados";
-import { listPedidos } from "./vendas";
+import { listComprasCombo, listPedidos } from "./vendas";
 
 const count = (tipo: PendenciaTipo, quantidade: number, valorCentavos: number | null = null): Pendencia => ({ tipo, quantidade, valorCentavos });
 
@@ -15,9 +15,11 @@ const count = (tipo: PendenciaTipo, quantidade: number, valorCentavos: number | 
 export const pendenciasRoutes = [
   route("GET /admin/pendencias", { auth: "admin" }, () => {
     const inscricoes = filterInscricoes({ semPagarDias: DIAS_PAGAMENTO_PARADO });
+    const combos = listComprasCombo({ semPagarDias: DIAS_PAGAMENTO_PARADO });
     const pedidos = listPedidos({ semPagarDias: DIAS_PAGAMENTO_PARADO }).items;
     return all([
       count("inscricoes_sem_pagar", inscricoes.length, inscricoes.reduce((sum, item) => sum + item.valorCentavos, 0)),
+      count("combos_sem_pagar", combos.length, combos.reduce((sum, item) => sum + item.valorCentavos, 0)),
       count("pedidos_sem_pagar", pedidos.length, pedidos.reduce((sum, item) => sum + item.totalCentavos, 0)),
       count("pedidos_para_separar", listPedidos({ status: "pago" }).items.length),
       count("medalhas_para_enviar", listEntregas({ situacao: "concluido", status: "pendente" }).items.length),

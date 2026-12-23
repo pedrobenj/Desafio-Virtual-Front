@@ -15,6 +15,11 @@ test("cada pendência abre a lista já filtrada", async ({ page }) => {
   await expect(main.getByRole("button", { name: "Aguardando pagamento", pressed: true })).toBeVisible();
   await expect(main.getByRole("button", { name: "Filtros (1)" })).toBeVisible();
 
+  await openTask(page, "Combos sem pagar");
+  await expect(main.getByRole("button", { name: "Aguardando pagamento", pressed: true })).toBeVisible();
+  await expect(main.getByRole("button", { name: "Há 2 dias ou mais", pressed: true })).toBeVisible();
+  await expect(main.getByText("Dupla de estreia")).toBeVisible();
+
   await openTask(page, "Pedidos para separar");
   await expect(main.getByRole("button", { name: "Pago", exact: true, pressed: true })).toBeVisible();
 

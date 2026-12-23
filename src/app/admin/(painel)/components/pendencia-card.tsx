@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronRight, ClipboardCheck, Hourglass, Medal, Package, PackageOpen, Send, ShoppingBag, type LucideIcon } from "lucide-react";
+import { ChevronRight, ClipboardCheck, Hourglass, Layers, Medal, Package, PackageOpen, Send, ShoppingBag, type LucideIcon } from "lucide-react";
 import type { Route } from "next";
 import Link from "next/link";
 import { PENDENCIA_TIPO_LABEL, type PendenciaTipo } from "@/enums/pendencia-tipo.enum";
@@ -10,6 +10,7 @@ import type { Pendencia } from "@/types/pendencia.interface";
 
 const VIEW: Record<PendenciaTipo, { href: Route; icon: LucideIcon; text: string }> = {
   inscricoes_sem_pagar: { href: "/admin/inscricoes", icon: Hourglass, text: "Há 2 dias ou mais" },
+  combos_sem_pagar: { href: "/admin/compras-de-combos", icon: Layers, text: "Há 2 dias ou mais" },
   pedidos_sem_pagar: { href: "/admin/loja", icon: ShoppingBag, text: "Há 2 dias ou mais" },
   pedidos_para_separar: { href: "/admin/loja", icon: Package, text: "Já pagos, esperando na loja" },
   medalhas_para_enviar: { href: "/admin/relatorios", icon: Send, text: "De quem já concluiu a meta" },
