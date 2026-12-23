@@ -1,4 +1,4 @@
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { beforeEach, describe, expect, it, vi } from "vitest";
 import * as cadastros from "@/server/api/endpoints/admin-cadastros";
 import * as comunicacao from "@/server/api/endpoints/admin-comunicacao";
@@ -31,13 +31,27 @@ beforeEach(() => {
 });
 
 describe("api.md e mock", () => {
-  const doc = readFileSync(new URL("../../../backend/docs/api.md", import.meta.url), "utf8");
+  const doc = readFileSync(new URL("../../docs/api.md", import.meta.url), "utf8");
   const documented = [...doc.matchAll(/^\| `(GET|POST|PUT|PATCH|DELETE)` \| `([^`]+)` \| `([^`]+)`/gm)].map(
     ([, method, path, auth]) => `${method} ${path} (${auth})`,
   );
   it("têm as mesmas rotas, com o mesmo acesso", () => {
     expect(documented.length).toBeGreaterThan(50);
     expect(contractRoutes.map((route) => `${route.method} ${route.path} (${route.auth})`).sort()).toEqual(documented.sort());
+  });
+});
+
+/** Na pasta completa do projeto, a cópia daqui não pode ficar diferente do original. */
+describe("cópias iguais ao original", () => {
+  it.each([
+    ["docs/api.md", "../backend/docs/api.md"],
+    ["CLAUDE.md", "../CLAUDE.md"],
+  ])("%s", (copy, original) => {
+    const root = new URL("../../", import.meta.url);
+    const source = new URL(original, root);
+    // Quem clona só o front não tem o original para comparar.
+    if (!existsSync(source)) return;
+    expect(readFileSync(new URL(copy, root), "utf8")).toBe(readFileSync(source, "utf8"));
   });
 });
 

@@ -1,7 +1,10 @@
 # Front do Desafio Virtual
 
-Site, painel do participante e admin. Hoje os dados vêm de um mock que segue o contrato em `../backend/docs/api.md`.
-As regras do projeto estão em `../CLAUDE.md`.
+Site, painel do participante e admin. Hoje os dados vêm de um mock que segue o contrato em `docs/api.md`.
+As regras do projeto estão em `CLAUDE.md`.
+
+Os dois arquivos são cópias: os originais são `backend/docs/api.md` e `CLAUDE.md`, na pasta que reúne front e back.
+Mude o original e copie para cá. Um teste acusa quando ficam diferentes.
 
 ## Rodar
 
