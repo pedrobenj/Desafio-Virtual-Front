@@ -44,8 +44,8 @@ Desafio-virtual/
 ├── plan/                 # fases e decisoes.md
 ├── frontend/             # Next.js: site, participante e admin
 └── backend/              # NestJS + PostgreSQL
-    ├── db/               # migrations SQL, migrate.mjs, seed
-    └── docs/             # api.md (contrato), modelo-de-dados.md, decisions/ (ADRs)
+    ├── src/              # camadas da seção 8, com as migrations
+    └── docs/             # api.md (contrato), prd.md, modelo-de-dados.md, decisions/ (ADRs)
 ```
 
 | Serviço | Porta local | Motivo |
@@ -62,14 +62,14 @@ Mesmas versões principais da Vertex, para reaproveitar padrões já testados.
 |---|---|
 | Comum | Node 26, TypeScript 5 estrito, Zod 4, ESLint, Prettier |
 | Front | Next.js 16 (App Router), React 19, Tailwind 4, shadcn/ui + Radix, TanStack Query 5, Zustand 5, React Hook Form, Motion (`motion/react`), sonner, date-fns |
-| Back | NestJS 11, PostgreSQL 16, Kysely, migrations em SQL puro, Argon2, pino |
+| Back | NestJS 11, PostgreSQL 16, TypeORM **[D]**, migrations do TypeORM, Argon2, pino |
 | Testes | Vitest + Testing Library + Playwright (front), Jest (back) |
 
 Já existem Nest 12 e TypeScript 7. Migrar é decisão à parte **[?]**, não faça no meio de outra tarefa.
 
 **Next 16 muda APIs conhecidas.** Antes de codar, leia `frontend/node_modules/next/dist/docs/`. Exemplos: `middleware.ts` virou `proxy.ts`; `cookies()`, `headers()`, `params` e `searchParams` são assíncronos.
 
-Não usar: NextAuth, Prisma/TypeORM, Redux, acesso ao banco pelo front.
+Não usar: NextAuth, Prisma, Redux, acesso ao banco pelo front.
 
 ## 5. Como rodar (alvo da Fase 0)
 
@@ -191,34 +191,31 @@ Transição sempre com `UPDATE … WHERE status = <esperado> RETURNING`, com his
 
 ## 8. Backend
 
-Monólito modular. Um processo para a API e outro para o worker.
+**[D]** 23/12/2026: Clean Architecture em camadas, com TypeORM. Um processo para a API e outro para o worker. O detalhe está em `backend/CLAUDE.md`.
 
-### Módulos [P]
+### Domínios [P]
 `organizador` · `administracao` (login, papéis, auditoria) · `catalogo` (desafio, metas, configuração) · `participante` · `inscricao` · `quilometragem` (registros, progresso, marcos, ranking) · `pagamento` · `medalha` (estoque, entrega) · `combo` · `premiacao` (classificação final, sorteio) · `loja` · `comunicacao` · `relatorio` · `lgpd` · `strava` (última fase) · `saude`
 
 ### Estrutura
 
 ```
 src/
-├── main.ts, worker.ts
-├── contracts/            # única porta de entrada entre módulos (…Port)
-├── shared/               # clock, config, crypto, database, errors, http, logging, pagination
-├── infra/                # gateway, email, whatsapp, storage, jobs, rate-limit
-└── modules/<modulo>/
-    ├── http/             # controllers, dtos, presenters
-    ├── application/      # use-cases
-    ├── domain/           # entidades, regras, erros, interfaces de repositório
-    └── infra/            # repositórios Kysely, mappers
+├── main.ts, worker.ts      # pontos de entrada: API e worker
+├── application/<domínio>/  # casos de uso e serviços; configurações de ambiente em application/config
+├── domain/<domínio>/       # entidades, agregados, value objects e contratos de repositório
+├── infrastructure/         # http/<domínio>, persistence/<domínio> (TypeORM), auth e integrações
+└── modules/                # composição dos módulos Nest (providers, wiring)
+test/                       # testes e configurações do Jest
 ```
 
-- Dependências: `http → application → domain` e `infra → application/domain`. `domain` não conhece Nest, Kysely nem HTTP. O `arch:check` (dependency-cruiser) barra o resto no CI.
-- Um módulo só escreve nas próprias tabelas e fala com outro só por `src/contracts`. Leituras de vários módulos (dashboard, relatórios) usam portas de leitura ou views aprovadas.
+- Dependências: `infrastructure → application → domain`. `domain` não conhece Nest, TypeORM nem HTTP. `modules` só monta as peças. O `arch:check` (dependency-cruiser) barra o resto no CI.
+- Um domínio só escreve nas próprias tabelas e fala com outro só por porta. Leituras de vários domínios (dashboard, relatórios) usam portas de leitura ou views aprovadas.
 - Controller valida, chama o caso de uso e devolve um presenter. Sem regra e sem banco.
 - Transação pelo `UnitOfWork`. **Nenhuma chamada externa dentro de transação.**
 - Efeito que precisa sobreviver a queda (WhatsApp, e-mail) vai para a tabela `notificacao` (outbox) na mesma transação; o worker envia.
 
 ### Convenções
-- Domínio em português, termos técnicos em inglês: `registrar-km.use-case.ts`, `kysely-inscricao.repository.ts`, `inscricao.presenter.ts`. Caso de uso tem um método `executar()`.
+- Domínio em português, termos técnicos em inglês: `registrar-km.use-case.ts`, `typeorm-inscricao.repository.ts`, `inscricao.presenter.ts`. Caso de uso tem um método `executar()`.
 - Sem `any`, sem `enum` do TypeScript (use união de literais), sem prefixo `I`, sem sufixo `Impl`. Import absoluto só com `@/`.
 - DTO em Zod `.strict()`. Nunca devolver entidade ou linha do banco direto.
 - Hora vem do `Clock` injetado ou do `now()` do banco, nunca de `new Date()` em regra.
@@ -230,10 +227,10 @@ src/
 - Erro: `{ "error": { "codigo", "mensagem", "detalhes", "requestId" } }`. O front decide por `codigo`, nunca pelo texto.
 - `400` validação, `401` sem sessão, `403` sem permissão, `404` inexistente ou de outro organizador, `409` conflito, `422` regra de negócio, `429` limite.
 - Consulta por WhatsApp é `POST`, para o número não ir para a URL.
-- Criação de inscrição, combo, pedido e cobrança aceita `Idempotency-Key`.
+- O front já envia `Idempotency-Key` ao criar inscrição, compra de combo, pedido, registro de km, sorteio e notificação.
 
 ### Banco
-- Migrations em `db/migrations/NNNN_descricao.sql`. **Nunca altere uma já aplicada**: crie outra.
+- Migrations do TypeORM em `src/infrastructure/persistence/migrations`. **Nunca altere uma já aplicada**: crie outra. `synchronize` sempre desligado.
 - `snake_case`, tabela no singular, constraint com nome (`uq_`, `fk_`, `ck_`, `ix_`), `SELECT` com colunas explícitas.
 - Unicidade sempre por organizador, por exemplo `UNIQUE (organizador_id, whatsapp)`. Chave estrangeira composta com `organizador_id` entre tabelas de negócio.
 - A regra crítica também existe no banco (`CHECK`, `UNIQUE`), não só no código.
@@ -365,7 +362,7 @@ O [acordo de API do Strava](https://www.strava.com/legal/api), conferido em 22/1
 
 ## 14. Variáveis de ambiente
 
-Validadas com Zod na partida; se faltar, o processo não sobe. Lidas só em `backend/src/shared/config` e `frontend/src/lib/env.ts`.
+Validadas com Zod na partida; se faltar, o processo não sobe. Lidas só em `backend/src/application/config` e `frontend/src/lib/env.ts`.
 
 - **Back:** `DATABASE_URL`, `BFF_SECRET`, `JWT_SECRET`, `ENCRYPTION_KEY`, `PUBLIC_SITE_URL`, `MERCADO_PAGO_ACCESS_TOKEN`, `MERCADO_PAGO_WEBHOOK_SECRET`, `GOOGLE_CLIENT_ID`, `GOOGLE_CLIENT_SECRET`, `STORAGE_*`, `WHATSAPP_*`, `EMAIL_*`
 - **Front:** `API_URL`, `BFF_SECRET`, `USE_MOCK_API`, `NEXT_PUBLIC_SITE_URL`

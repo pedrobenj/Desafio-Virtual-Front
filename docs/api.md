@@ -26,7 +26,7 @@ Vale para o backend, o front e o mock. **Mudou aqui, muda nos três no mesmo PR.
 | `X-Forwarded-For` | IP de quem acessa, para os limites |
 | `X-Forwarded-Host` | Domínio acessado, que define o organizador nas rotas públicas |
 | `Authorization: Bearer` | Sessão do participante ou do admin |
-| `Idempotency-Key` | Criação de inscrição, pedido, registro de km, sorteio e notificação |
+| `Idempotency-Key` | Criação de inscrição, compra de combo, pedido, registro de km (participante e admin), sorteio e notificação. O front já envia em todos |
 
 ### Acesso
 
