@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Barlow, Barlow_Condensed } from "next/font/google";
 import { Providers } from "@/components/layout/providers";
+import { SiteMetrics } from "@/components/layout/site-metrics";
 import { env } from "@/lib/env";
 import { THEME_SCRIPT } from "@/lib/utils/theme";
 import "./globals.css";
@@ -45,6 +46,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
       <body className="min-h-dvh">
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
         <Providers isMock={env.USE_MOCK_API}>{children}</Providers>
+        {env.VERCEL && <SiteMetrics />}
       </body>
     </html>
   );

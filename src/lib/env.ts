@@ -7,6 +7,8 @@ const envSchema = z
     BFF_SECRET: z.string().min(16),
     USE_MOCK_API: z.stringbool().default(false),
     NEXT_PUBLIC_SITE_URL: z.url(),
+    /** A Vercel define sozinha. Fora dela, a medição de visitas fica desligada. */
+    VERCEL: z.stringbool().default(false),
     APP_ENV: z.enum(["development", "test", "production"]).default("development"),
   })
   .refine((value) => !(value.USE_MOCK_API && value.APP_ENV === "production"), {
